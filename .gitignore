@@ -3,6 +3,12 @@
 # Useful .gitignore templates: https://github.com/github/gitignore
 node_modules
 dist
+
+# Generated at deploy time by scripts/fetch-projects.mjs
+data/projects.json
+
+# Impeccable review captures
+.impeccable/review
 .cache
 
 # IDE

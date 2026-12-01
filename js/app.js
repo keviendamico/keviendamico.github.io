@@ -93,6 +93,10 @@ function renderLangDots(languages) {
   return `<span class="project-card__langs">${dots}${extraBadge}</span>`;
 }
 
+// Repos already presented in the "Progetti in evidenza" section are left out
+// of the live grid so the same system doesn't appear twice.
+const FEATURED_ELSEWHERE = (name) => name.startsWith('bff-') || name.startsWith('ecommerce-ms-') || name === 'ecommerce-monorepo-kafka';
+
 // Multi-repo systems get collapsed into a single featured card instead of
 // one near-identical card per repo.
 const PROJECT_GROUPS = [
@@ -103,26 +107,6 @@ const PROJECT_GROUPS = [
       'Java/Spring Cloud microservices stack for an e-commerce system: API Gateway, ' +
       'Discovery Server (Eureka), centralized Config Server, and order, product and ' +
       'inventory services communicating via OpenFeign with Resilience4j circuit breakers.',
-  },
-  {
-    match: (name) => name.startsWith('ecommerce-ms-'),
-    title: 'E-commerce event-driven (Kafka)',
-    description:
-      'Event-driven distributed e-commerce system built with Apache Kafka and shared ' +
-      'Avro schemas: a choreography-based saga pattern with no central orchestrator, ' +
-      'handling orders, payments, inventory and notifications.',
-  },
-  {
-    match: (name) => name.startsWith('bff-'),
-    title: 'BFF stack for a Keycloak-secured SPA',
-    description:
-      'Two-service Backend-for-Frontend for a browser-based SPA: bff-gateway handles ' +
-      'the OAuth2 Authorization Code Flow (PKCE) with Keycloak and keeps all tokens ' +
-      'server-side via Redis-backed sessions, exposing only an HTTP-only cookie to ' +
-      'the browser; bff-authorization validates Keycloak tokens, auto-provisions ' +
-      'users, syncs roles, and issues signed RS256 internal JWTs (no PII), reachable ' +
-      'only from the gateway. Built with Spring Boot 4 (Spring Cloud Gateway/WebFlux ' +
-      'and Spring MVC), PostgreSQL + Flyway.',
   },
 ];
 
@@ -193,13 +177,26 @@ function renderRepoCard(repo) {
   `;
 }
 
+// Snapshot generated at deploy time by scripts/fetch-projects.mjs.
+async function fetchSnapshot() {
+  const res = await fetch('data/projects.json', { cache: 'no-cache' });
+  if (!res.ok) throw new Error(`Snapshot ${res.status}`);
+  const { projects } = await res.json();
+  return projects;
+}
+
+// Fallback for local development, when no snapshot has been generated.
+async function fetchLive() {
+  const res = await fetch(`https://api.github.com/users/${GITHUB_USER}/repos?per_page=100&sort=pushed`);
+  if (!res.ok) throw new Error(`GitHub API ${res.status}`);
+  return res.json();
+}
+
 async function loadProjects() {
   const grid = document.getElementById('projects-grid');
   try {
-    const res = await fetch(`https://api.github.com/users/${GITHUB_USER}/repos?per_page=100&sort=pushed`);
-    if (!res.ok) throw new Error(`GitHub API ${res.status}`);
-    const repos = await res.json();
-    const visible = repos.filter((r) => !r.fork);
+    const repos = await fetchSnapshot().catch(fetchLive);
+    const visible = repos.filter((r) => !r.fork && !FEATURED_ELSEWHERE(r.name));
 
     if (visible.length === 0) {
       grid.innerHTML = '<p class="projects-status">Nessun repository pubblico trovato.</p>';
@@ -208,7 +205,7 @@ async function loadProjects() {
 
     await Promise.all(
       visible.map(async (r) => {
-        r.languages = await fetchRepoLanguages(r);
+        if (!r.languages) r.languages = await fetchRepoLanguages(r);
       })
     );
 
@@ -229,3 +226,133 @@ async function loadProjects() {
 }
 
 loadProjects();
+
+// The pipeline diagram animates only while it is on screen.
+const pipelineFlow = document.getElementById('pipelineFlow');
+if (pipelineFlow && 'IntersectionObserver' in window) {
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => pipelineFlow.classList.toggle('is-live', entry.isIntersecting));
+    },
+    { threshold: 0.35 }
+  );
+  observer.observe(pipelineFlow);
+}
+
+// Pipeline route tabs (WAI-ARIA tabs pattern, manual activation).
+const flowTabs = Array.from(document.querySelectorAll('.flow__tab'));
+
+function selectFlowTab(tab) {
+  flowTabs.forEach((t) => {
+    const selected = t === tab;
+    t.setAttribute('aria-selected', String(selected));
+    t.tabIndex = selected ? 0 : -1;
+    document.getElementById(t.getAttribute('aria-controls')).hidden = !selected;
+  });
+  // Restart the token so it travels the newly shown route from the start.
+  if (pipelineFlow && pipelineFlow.classList.contains('is-live')) {
+    pipelineFlow.classList.remove('is-live');
+    void pipelineFlow.offsetWidth;
+    pipelineFlow.classList.add('is-live');
+  }
+}
+
+flowTabs.forEach((tab, index) => {
+  tab.addEventListener('click', () => selectFlowTab(tab));
+  tab.addEventListener('keydown', (event) => {
+    const step = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
+    if (!step) return;
+    event.preventDefault();
+    const next = flowTabs[(index + step + flowTabs.length) % flowTabs.length];
+    next.focus();
+    selectFlowTab(next);
+  });
+});
+
+// Full project diagram viewer: lazy-loaded, zoomable, drag to pan.
+const viewer = document.getElementById('flowViewer');
+const openViewerButton = document.getElementById('openFullFlow');
+
+if (viewer && openViewerButton && typeof viewer.showModal === 'function') {
+  const stage = document.getElementById('flowViewerStage');
+  const img = document.getElementById('flowViewerImg');
+  const level = document.getElementById('flowViewerLevel');
+  const SRC = 'img/projects/job-hunter-flow.svg';
+  const NATURAL_WIDTH = 2500; // the diagram's viewBox width
+  let fitScale = 1;
+  let scale = 1;
+
+  function applyScale(next, anchorX = stage.clientWidth / 2, anchorY = stage.clientHeight / 2) {
+    const clamped = Math.min(Math.max(next, fitScale), 3);
+    const ratio = clamped / scale;
+    const x = stage.scrollLeft + anchorX;
+    const y = stage.scrollTop + anchorY;
+    scale = clamped;
+    img.style.width = `${Math.round(NATURAL_WIDTH * scale)}px`;
+    stage.scrollLeft = x * ratio - anchorX;
+    stage.scrollTop = y * ratio - anchorY;
+    level.textContent = `${Math.round(scale * 100)}%`;
+  }
+
+  function fit() {
+    fitScale = Math.min(1, stage.clientWidth / NATURAL_WIDTH);
+    scale = fitScale;
+    applyScale(fitScale);
+    stage.scrollTo(0, 0);
+  }
+
+  openViewerButton.addEventListener('click', () => {
+    if (!img.getAttribute('src')) img.src = SRC;
+    viewer.showModal();
+    // Start readable rather than fitted: the full diagram is too dense at fit width.
+    requestAnimationFrame(() => {
+      fit();
+      applyScale(Math.max(fitScale, 0.6), 0, 0);
+      stage.scrollTo(0, 0);
+    });
+  });
+
+  viewer.addEventListener('click', (event) => {
+    if (event.target === viewer) viewer.close();
+  });
+  viewer.querySelector('[data-close]').addEventListener('click', () => viewer.close());
+  viewer.querySelectorAll('[data-zoom]').forEach((button) => {
+    button.addEventListener('click', () => {
+      const action = button.dataset.zoom;
+      if (action === 'fit') fit();
+      else applyScale(scale * (action === 'in' ? 1.25 : 0.8));
+    });
+  });
+
+  stage.addEventListener(
+    'wheel',
+    (event) => {
+      if (!event.ctrlKey && !event.metaKey) return;
+      event.preventDefault();
+      const rect = stage.getBoundingClientRect();
+      applyScale(scale * (event.deltaY < 0 ? 1.1 : 0.9), event.clientX - rect.left, event.clientY - rect.top);
+    },
+    { passive: false }
+  );
+
+  let drag = null;
+  stage.addEventListener('pointerdown', (event) => {
+    if (event.pointerType !== 'mouse') return; // touch keeps native scrolling
+    drag = { x: event.clientX, y: event.clientY, left: stage.scrollLeft, top: stage.scrollTop };
+    stage.classList.add('is-dragging');
+    stage.setPointerCapture(event.pointerId);
+  });
+  stage.addEventListener('pointermove', (event) => {
+    if (!drag) return;
+    stage.scrollLeft = drag.left - (event.clientX - drag.x);
+    stage.scrollTop = drag.top - (event.clientY - drag.y);
+  });
+  const endDrag = () => {
+    drag = null;
+    stage.classList.remove('is-dragging');
+  };
+  stage.addEventListener('pointerup', endDrag);
+  stage.addEventListener('pointercancel', endDrag);
+} else if (openViewerButton) {
+  openViewerButton.addEventListener('click', () => window.open('img/projects/job-hunter-flow.svg', '_blank', 'noopener'));
+}

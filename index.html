@@ -36,7 +36,7 @@
       <ul class="nav__links" id="navLinks">
         <li><a href="#about">Chi sono</a></li>
         <li><a href="#skills">Competenze</a></li>
-        <li><a href="#projects">Progetti</a></li>
+        <li><a href="#featured">Progetti</a></li>
         <li><a href="#experience">Esperienza</a></li>
         <li><a href="#contact">Contatti</a></li>
       </ul>
@@ -56,7 +56,7 @@
         con architetture distribuite basate su messaggistica asincrona (Kafka, RabbitMQ) e infrastruttura AWS.
       </p>
       <div class="hero__actions">
-        <a class="btn btn--primary" href="#projects">Vedi i progetti</a>
+        <a class="btn btn--primary" href="#featured">Vedi i progetti</a>
         <a class="btn btn--ghost" href="https://github.com/keviendamico" target="_blank" rel="noopener">GitHub</a>
         <a class="btn btn--ghost" href="mailto:keviendamico@outlook.it">Contattami</a>
       </div>
@@ -73,7 +73,8 @@
       <p class="about__text">
         Lato infrastruttura gestisco ambienti AWS end-to-end (EC2, RDS, ElastiCache, S3, CloudFront, IAM,
         EventBridge), con attività di cost optimization, hardening e migrazione di carichi tra cloud e server
-        self-hosted, oltre a Docker e pipeline CI/CD su GitHub Actions.
+        self-hosted, oltre a Docker e pipeline CI/CD su GitHub Actions. Mi sto preparando per la certificazione
+        AWS Certified Solutions Architect.
       </p>
       <p class="about__text">
         Ho esperienza su domini eterogenei: pubblica amministrazione, sanità pubblica, sociale, localizzazione
@@ -86,99 +87,431 @@
     <section id="skills" class="section container">
       <h2 class="section__title">Competenze</h2>
       <div class="skills-grid">
-        <div class="skill-group">
-          <h3>Linguaggi</h3>
-          <ul class="tag-list">
-            <li style="--dot-color:#b07219">Java</li>
-            <li style="--dot-color:#3178c6">TypeScript</li>
-            <li style="--dot-color:#f1e05a">JavaScript</li>
-          </ul>
+        <div class="skills-col">
+          <div class="skill-group">
+            <h3>Linguaggi</h3>
+            <ul class="tag-list">
+              <li style="--dot-color:#b07219">Java</li>
+              <li style="--dot-color:#3178c6">TypeScript</li>
+              <li style="--dot-color:#f1e05a">JavaScript</li>
+            </ul>
+          </div>
+          <div class="skill-group">
+            <h3>Framework &amp; Librerie</h3>
+            <ul class="tag-list">
+              <li style="--dot-color:#6db33f">Spring</li>
+              <li style="--dot-color:#5a45ff">AdonisJS</li>
+              <li style="--dot-color:#dd0031">Angular</li>
+              <li style="--dot-color:#fc5d0d">Camunda</li>
+              <li style="--dot-color:#8b949e">Quartz Scheduler</li>
+              <li style="--dot-color:#8b949e">BullMQ</li>
+              <li style="--dot-color:#005f0f">Thymeleaf</li>
+              <li style="--dot-color:#8b949e">Handlebars</li>
+              <li style="--dot-color:#8b949e">Mustache</li>
+              <li style="--dot-color:#8b949e">Jasper Report</li>
+              <li style="--dot-color:#7952b3">Bootstrap</li>
+            </ul>
+          </div>
+          <div class="skill-group">
+            <h3>Infrastructure / DevOps</h3>
+            <ul class="tag-list">
+              <li style="--dot-color:#ff9900">AWS</li>
+              <li style="--dot-color:#2496ed">Docker</li>
+              <li style="--dot-color:#2088ff">GitHub Actions</li>
+              <li style="--dot-color:#8b949e">Openship</li>
+              <li style="--dot-color:#f05032">Git</li>
+            </ul>
+          </div>
         </div>
-        <div class="skill-group">
-          <h3>Framework &amp; Librerie</h3>
-          <ul class="tag-list">
-            <li style="--dot-color:#6db33f">Spring</li>
-            <li style="--dot-color:#5a45ff">AdonisJS</li>
-            <li style="--dot-color:#dd0031">Angular</li>
-            <li style="--dot-color:#fc5d0d">Camunda</li>
-            <li style="--dot-color:#8b949e">Quartz Scheduler</li>
-            <li style="--dot-color:#8b949e">BullMQ</li>
-            <li style="--dot-color:#005f0f">Thymeleaf</li>
-            <li style="--dot-color:#8b949e">Handlebars</li>
-            <li style="--dot-color:#8b949e">Mustache</li>
-            <li style="--dot-color:#8b949e">Jasper Report</li>
-            <li style="--dot-color:#7952b3">Bootstrap</li>
-          </ul>
+        <div class="skills-col">
+          <div class="skill-group">
+            <h3>Cloud AWS</h3>
+            <ul class="tag-list">
+              <li style="--dot-color:#ff9900">EC2</li>
+              <li style="--dot-color:#ff9900">Lambda</li>
+              <li style="--dot-color:#ff9900">ECS</li>
+              <li style="--dot-color:#ff9900">EKS</li>
+              <li style="--dot-color:#ff9900">ECR</li>
+              <li style="--dot-color:#ff9900">S3</li>
+              <li style="--dot-color:#ff9900">RDS</li>
+              <li style="--dot-color:#ff9900">DynamoDB</li>
+              <li style="--dot-color:#ff9900">ElastiCache</li>
+              <li style="--dot-color:#ff9900">SQS</li>
+              <li style="--dot-color:#ff9900">SNS</li>
+              <li style="--dot-color:#ff9900">EventBridge</li>
+              <li style="--dot-color:#ff9900">Kinesis Data Streams</li>
+              <li style="--dot-color:#ff9900">Data Firehose</li>
+              <li style="--dot-color:#ff9900">API Gateway</li>
+              <li style="--dot-color:#ff9900">CloudFront</li>
+              <li style="--dot-color:#ff9900">Route 53</li>
+              <li style="--dot-color:#ff9900">ELB</li>
+              <li style="--dot-color:#ff9900">VPC</li>
+              <li style="--dot-color:#ff9900">IAM</li>
+              <li style="--dot-color:#ff9900">Secrets Manager</li>
+              <li style="--dot-color:#ff9900">CloudWatch</li>
+              <li style="--dot-color:#ff9900">CloudFormation</li>
+            </ul>
+          </div>
         </div>
-        <div class="skill-group">
-          <h3>ORM / OM</h3>
-          <ul class="tag-list">
-            <li style="--dot-color:#8b949e">Hibernate</li>
-            <li style="--dot-color:#5a45ff">Lucid ORM</li>
-            <li style="--dot-color:#8b949e">MyBatis</li>
-          </ul>
-        </div>
-        <div class="skill-group">
-          <h3>Database</h3>
-          <ul class="tag-list">
-            <li style="--dot-color:#4479a1">MySQL</li>
-            <li style="--dot-color:#336791">PostgreSQL</li>
-            <li style="--dot-color:#47a248">MongoDB</li>
-            <li style="--dot-color:#f80000">OracleDB</li>
-            <li style="--dot-color:#0f62fe">DB2</li>
-            <li style="--dot-color:#00bfb3">Elasticsearch</li>
-            <li style="--dot-color:#dc382d">Redis</li>
-          </ul>
-        </div>
-        <div class="skill-group">
-          <h3>Messaging / Streaming</h3>
-          <ul class="tag-list">
-            <li style="--dot-color:#231f20">Apache Kafka</li>
-            <li style="--dot-color:#ff6600">RabbitMQ</li>
-          </ul>
-        </div>
-        <div class="skill-group">
-          <h3>Infrastructure / DevOps</h3>
-          <ul class="tag-list">
-            <li style="--dot-color:#ff9900">AWS</li>
-            <li style="--dot-color:#2496ed">Docker</li>
-            <li style="--dot-color:#2088ff">GitHub Actions</li>
-            <li style="--dot-color:#8b949e">Openship</li>
-            <li style="--dot-color:#f05032">Git</li>
-          </ul>
-        </div>
-        <div class="skill-group">
-          <h3>Cloud AWS</h3>
-          <ul class="tag-list">
-            <li style="--dot-color:#ff9900">EC2</li>
-            <li style="--dot-color:#ff9900">RDS</li>
-            <li style="--dot-color:#ff9900">ElastiCache</li>
-            <li style="--dot-color:#ff9900">S3</li>
-            <li style="--dot-color:#ff9900">CloudFront</li>
-            <li style="--dot-color:#ff9900">EventBridge</li>
-            <li style="--dot-color:#ff9900">IAM</li>
-            <li style="--dot-color:#ff9900">VPC</li>
-            <li style="--dot-color:#ff9900">ECR</li>
-          </ul>
-        </div>
-        <div class="skill-group">
-          <h3>Auth / IdP / OIDC</h3>
-          <ul class="tag-list">
-            <li style="--dot-color:#8b949e">OAuth2 (PKCE)</li>
-            <li style="--dot-color:#4d4d4d">Keycloak</li>
-            <li style="--dot-color:#8b949e">SSO</li>
-            <li style="--dot-color:#8b949e">Federated Login</li>
-          </ul>
+        <div class="skills-col">
+          <div class="skill-group">
+            <h3>Database</h3>
+            <ul class="tag-list">
+              <li style="--dot-color:#4479a1">MySQL</li>
+              <li style="--dot-color:#336791">PostgreSQL</li>
+              <li style="--dot-color:#47a248">MongoDB</li>
+              <li style="--dot-color:#f80000">OracleDB</li>
+              <li style="--dot-color:#0f62fe">DB2</li>
+              <li style="--dot-color:#00bfb3">Elasticsearch</li>
+              <li style="--dot-color:#dc382d">Redis</li>
+            </ul>
+          </div>
+          <div class="skill-group">
+            <h3>Messaging / Streaming</h3>
+            <ul class="tag-list">
+              <li style="--dot-color:#231f20">Apache Kafka</li>
+              <li style="--dot-color:#ff6600">RabbitMQ</li>
+            </ul>
+          </div>
+          <div class="skill-group">
+            <h3>ORM / OM</h3>
+            <ul class="tag-list">
+              <li style="--dot-color:#8b949e">Hibernate</li>
+              <li style="--dot-color:#5a45ff">Lucid ORM</li>
+              <li style="--dot-color:#8b949e">MyBatis</li>
+            </ul>
+          </div>
+          <div class="skill-group">
+            <h3>Auth / IdP / OIDC</h3>
+            <ul class="tag-list">
+              <li style="--dot-color:#8b949e">OAuth2 (PKCE)</li>
+              <li style="--dot-color:#4d4d4d">Keycloak</li>
+              <li style="--dot-color:#8b949e">SSO</li>
+              <li style="--dot-color:#8b949e">Federated Login</li>
+            </ul>
+          </div>
         </div>
       </div>
     </section>
 
+    <section id="featured" class="section container featured" aria-labelledby="featured-title">
+      <h2 class="section__title" id="featured-title">Progetti in evidenza</h2>
+      <p class="section__subtitle">Tre sistemi che mostrano come ragiono: chi fa cosa, cosa passa tra i servizi e perché.</p>
+
+      <article class="case case--lead" aria-labelledby="case-pipeline">
+        <header class="case__head">
+          <h3 class="case__title" id="case-pipeline">Pipeline di candidatura con AI e approvazione umana</h3>
+          <p class="case__lede">
+            Un sistema in produzione, attivo 24/7 su un VPS, che automatizza la mia ricerca di lavoro: dalla raccolta
+            degli annunci all'invio della candidatura. Il lavoro deterministico lo fa il codice, senza consumare token;
+            l'AI interviene solo dove serve giudizio. Nessuna email parte senza il mio ok.
+          </p>
+        </header>
+
+        <figure class="flow" id="pipelineFlow">
+          <div class="flow__tabs" role="tablist" aria-label="Percorsi della pipeline">
+            <button class="flow__tab" type="button" role="tab" id="tab-offers" aria-selected="true" aria-controls="panel-offers">Annunci</button>
+            <button class="flow__tab" type="button" role="tab" id="tab-spontaneous" aria-selected="false" aria-controls="panel-spontaneous" tabindex="-1">Candidature spontanee</button>
+          </div>
+
+          <div class="flow__canvas">
+            <div class="flow__panel" role="tabpanel" id="panel-offers" aria-labelledby="tab-offers">
+              <ol class="flow__stages">
+                <li class="flow__stage">
+                  <span class="flow__node" aria-hidden="true"></span>
+                  <strong class="flow__name">Raccolta</strong>
+                  <span class="flow__desc">Annunci da LinkedIn e Indeed via Apify</span>
+                  <span class="flow__note">LinkedIn ogni 2 ore, Indeed ogni giorno</span>
+                </li>
+                <li class="flow__stage">
+                  <span class="flow__node" aria-hidden="true"></span>
+                  <strong class="flow__name">Deduplica</strong>
+                  <span class="flow__desc">Normalizza le fonti: ogni offerta viene valutata una volta sola</span>
+                </li>
+                <li class="flow__stage">
+                  <span class="flow__node" aria-hidden="true"></span>
+                  <strong class="flow__name">Prefiltro</strong>
+                  <span class="flow__desc">Blacklist e parole escluse, prima di ogni costo</span>
+                  <span class="flow__note">0 token</span>
+                </li>
+                <li class="flow__stage">
+                  <span class="flow__node" aria-hidden="true"></span>
+                  <strong class="flow__name">Classificazione AI</strong>
+                  <span class="flow__desc">Domande strutturate su stack, sede, seniority; decide una regola a soglie</span>
+                </li>
+                <li class="flow__stage">
+                  <span class="flow__node" aria-hidden="true"></span>
+                  <strong class="flow__name">Board e agente</strong>
+                  <span class="flow__desc">Claude Code riassume l'offerta e scrive la lettera nella lingua dell'annuncio</span>
+                  <span class="flow__branch">senza email: Manual Apply</span>
+                </li>
+                <li class="flow__stage flow__stage--gate">
+                  <span class="flow__node" aria-hidden="true"></span>
+                  <strong class="flow__name">Approvazione</strong>
+                  <span class="flow__desc">Sposto io la card: solo allora la candidatura può partire</span>
+                  <span class="flow__note">human in the loop</span>
+                </li>
+                <li class="flow__stage">
+                  <span class="flow__node" aria-hidden="true"></span>
+                  <strong class="flow__name">Invio</strong>
+                  <span class="flow__desc">Gmail con CV e firma; la card passa in Applied</span>
+                  <span class="flow__branch">errore: card bloccata e alert</span>
+                </li>
+              </ol>
+              <p class="flow__loop">
+                <span class="flow__loop-text">Ogni scarto salva il motivo. Il lunedì l'agente propone nuove soglie e filtri, e decido io cosa applicare.</span>
+              </p>
+            </div>
+
+            <div class="flow__panel" role="tabpanel" id="panel-spontaneous" aria-labelledby="tab-spontaneous" hidden>
+              <ol class="flow__stages">
+                <li class="flow__stage">
+                  <span class="flow__node" aria-hidden="true"></span>
+                  <strong class="flow__name">Raccolta notturna</strong>
+                  <span class="flow__desc">Aziende software da Google Maps via Apify, una zona alla volta</span>
+                  <span class="flow__note">~1.600 zone, nessuna pagata due volte</span>
+                </li>
+                <li class="flow__stage">
+                  <span class="flow__node" aria-hidden="true"></span>
+                  <strong class="flow__name">Filtri</strong>
+                  <span class="flow__desc">Scarta aziende chiuse, duplicati, settori esclusi e chi è già in archivio</span>
+                </li>
+                <li class="flow__stage">
+                  <span class="flow__node" aria-hidden="true"></span>
+                  <strong class="flow__name">Arricchimento</strong>
+                  <span class="flow__desc">Crawl del sito: email di contatto e partita IVA, che fonde i duplicati</span>
+                  <span class="flow__note">ogni ora</span>
+                </li>
+                <li class="flow__stage">
+                  <span class="flow__node" aria-hidden="true"></span>
+                  <strong class="flow__name">Verifica AI</strong>
+                  <span class="flow__desc">Sviluppa davvero software? L'email è personale o generica?</span>
+                </li>
+                <li class="flow__stage">
+                  <span class="flow__node" aria-hidden="true"></span>
+                  <strong class="flow__name">Lotto</strong>
+                  <span class="flow__desc">Nel pomeriggio prepara fino a 35 aziende e apre la card sulla board</span>
+                  <span class="flow__branch">senza email: mai nei lotti</span>
+                </li>
+                <li class="flow__stage flow__stage--gate">
+                  <span class="flow__node" aria-hidden="true"></span>
+                  <strong class="flow__name">Approvazione</strong>
+                  <span class="flow__desc">Tolgo le aziende che non voglio, con il motivo, e approvo il lotto</span>
+                  <span class="flow__note">human in the loop</span>
+                </li>
+                <li class="flow__stage">
+                  <span class="flow__node" aria-hidden="true"></span>
+                  <strong class="flow__name">Invio</strong>
+                  <span class="flow__desc">La mattina dopo, una mail alla volta, entro un limite giornaliero</span>
+                  <span class="flow__branch">errore: card bloccata e alert</span>
+                </li>
+              </ol>
+              <p class="flow__loop">
+                <span class="flow__loop-text">Le aziende tolte non tornano più nei lotti, e il motivo entra nella revisione del lunedì.</span>
+              </p>
+            </div>
+
+            <div class="flow__track" aria-hidden="true"><span class="flow__token"></span></div>
+          </div>
+
+          <figcaption class="flow__caption">
+            <span class="visually-hidden">
+              Due percorsi in sette fasi che finiscono entrambi con un'approvazione manuale prima dell'invio.
+            </span>
+            <button class="flow__full" type="button" id="openFullFlow">Vedi lo schema di progetto completo</button>
+          </figcaption>
+        </figure>
+
+        <dialog class="viewer" id="flowViewer" aria-labelledby="flowViewerTitle">
+          <div class="viewer__bar">
+            <p class="viewer__title" id="flowViewerTitle">Schema di progetto completo</p>
+            <div class="viewer__tools">
+              <button type="button" class="viewer__btn" data-zoom="out" aria-label="Riduci">−</button>
+              <output class="viewer__level" id="flowViewerLevel">100%</output>
+              <button type="button" class="viewer__btn" data-zoom="in" aria-label="Ingrandisci">+</button>
+              <button type="button" class="viewer__btn viewer__btn--text" data-zoom="fit">Adatta</button>
+              <a class="viewer__btn viewer__btn--text" href="img/projects/job-hunter-flow.svg" target="_blank" rel="noopener">Apri in una nuova scheda</a>
+              <button type="button" class="viewer__btn viewer__btn--text" data-close>Chiudi</button>
+            </div>
+          </div>
+          <div class="viewer__stage" id="flowViewerStage">
+            <img class="viewer__img" id="flowViewerImg" alt="Schema completo della pipeline: fasi 1 e 2 sugli annunci, fasi 3 e 4 sulle candidature spontanee, con database, cron, agenti e decisioni" draggable="false">
+          </div>
+          <p class="viewer__hint">Trascina per spostarti, usa i pulsanti o Ctrl + rotella per lo zoom.</p>
+        </dialog>
+
+        <div class="case__body">
+          <dl class="decisions">
+            <div class="decisions__item">
+              <dt>L'AI prepara, io approvo</dt>
+              <dd>L'agente scrive riepilogo e lettera e la mette in attesa. Se non c'è un'email a cui candidarsi, la card va in Manual Apply.</dd>
+            </div>
+            <div class="decisions__item">
+              <dt>Il database è l'outbox</dt>
+              <dd>Prima si scrive, poi si chiamano i servizi esterni. Ogni passo è idempotente e si può ripetere: nessun dato raccolto va perso.</dd>
+            </div>
+            <div class="decisions__item">
+              <dt>Costi sotto controllo</dt>
+              <dd>Deduplica prima di ogni passo a pagamento, circa 1.600 zone senza sovrapposizioni per le candidature spontanee, stop automatico vicino al limite di spesa.</dd>
+            </div>
+            <div class="decisions__item decisions__item--actors">
+              <dt>Attori coinvolti</dt>
+              <dd>
+                <ul class="actors">
+                  <li><strong>Apify</strong><span>raccoglie gli annunci da LinkedIn e Indeed e le aziende da Google Maps</span></li>
+                  <li><strong>Multica</strong><span>la board self-hosted con il workflow a stati di ogni candidatura</span></li>
+                  <li><strong>Vercel AI</strong><span>classifica le offerte e verifica le aziende</span></li>
+                  <li><strong>Claude</strong><span>l'agente sulla board: scrive riepiloghi e lettere</span></li>
+                  <li class="actors__human"><strong>Kevien Damico</strong><span>human in the loop: approva, scarta e decide cosa cambiare</span></li>
+                  <li><strong>Resend</strong><span>invia il report giornaliero</span></li>
+                  <li><strong>Gmail</strong><span>invia le candidature a mio nome, con una password per le app</span></li>
+                </ul>
+              </dd>
+            </div>
+          </dl>
+
+          <figure class="board">
+            <div class="board__frame" aria-hidden="true">
+              <div class="board__col">
+                <p class="board__col-title">Todo <span>1</span></p>
+                <div class="board__card">
+                  <p class="board__role">Backend Developer Java</p>
+                  <p class="board__meta">Software house · Remoto</p>
+                  <span class="board__chip">riepilogo pronto</span>
+                </div>
+              </div>
+              <div class="board__col board__col--focus">
+                <p class="board__col-title">Awaiting Approval <span>2</span></p>
+                <div class="board__card board__card--lift">
+                  <p class="board__role">Node.js / TypeScript Engineer</p>
+                  <p class="board__meta">Scale-up · Ibrido, Milano</p>
+                  <span class="board__chip board__chip--accent">lettera pronta · IT</span>
+                </div>
+                <div class="board__card">
+                  <p class="board__role">Spring Boot Developer</p>
+                  <p class="board__meta">Consulenza IT · Remoto</p>
+                  <span class="board__chip board__chip--accent">lettera pronta · EN</span>
+                </div>
+              </div>
+              <div class="board__col">
+                <p class="board__col-title">Applied <span>1</span></p>
+                <div class="board__card board__card--done">
+                  <p class="board__role">Candidatura spontanea</p>
+                  <p class="board__meta">Azienda software · Torino</p>
+                  <span class="board__chip">CV allegato</span>
+                </div>
+              </div>
+            </div>
+            <figcaption class="board__caption">
+              <span class="board__badge">Dati dimostrativi</span>
+              La board ricostruita con offerte di esempio: il sistema reale e i suoi dati restano privati.
+            </figcaption>
+          </figure>
+        </div>
+
+        <footer class="case__foot">
+          <ul class="stack" aria-label="Stack tecnologico">
+            <li style="--dot-color:#3178c6">Node.js 22 · TypeScript</li>
+            <li style="--dot-color:#336791">PostgreSQL 17 · Drizzle</li>
+            <li style="--dot-color:#2496ed">Docker Compose · Caddy</li>
+            <li style="--dot-color:#2088ff">GitHub Actions</li>
+            <li style="--dot-color:#509ee3">Metabase</li>
+            <li style="--dot-color:#8b949e">~160 test vitest</li>
+          </ul>
+          <a class="case__private" href="mailto:keviendamico@outlook.it?subject=Demo%20pipeline%20di%20candidatura">Repository privato · chiedimi una demo</a>
+        </footer>
+      </article>
+
+      <div class="case-pair">
+        <article class="case" aria-labelledby="case-bff">
+          <h3 class="case__title" id="case-bff">BFF per una SPA protetta da Keycloak</h3>
+          <p class="case__lede">Due servizi tra browser e backend: i token non arrivano mai al browser.</p>
+
+          <figure class="chain">
+            <ol class="chain__list">
+              <li class="chain__node">
+                <strong class="chain__plain">SPA nel browser</strong>
+                <span>riceve solo un cookie</span>
+              </li>
+              <li class="chain__edge"><strong>cookie HTTP-only</strong></li>
+              <li class="chain__node chain__node--key">
+                <strong>bff-gateway</strong>
+                <span>Authorization Code Flow con PKCE, sessione su Redis</span>
+                <span class="chain__aside">login delegato a Keycloak</span>
+              </li>
+              <li class="chain__edge"><strong>token Keycloak</strong> solo in rete interna</li>
+              <li class="chain__node">
+                <strong>bff-authorization</strong>
+                <span>valida il token, crea l'utente, sincronizza i ruoli</span>
+              </li>
+              <li class="chain__edge"><strong>JWT interno RS256</strong> senza dati personali</li>
+            </ol>
+            <figcaption class="visually-hidden">Flusso: la SPA parla con bff-gateway tramite cookie HTTP-only; il gateway autentica con Keycloak e chiama bff-authorization, che emette un JWT interno firmato RS256.</figcaption>
+          </figure>
+
+          <ul class="case__points">
+            <li>bff-authorization è raggiungibile solo dal gateway</li>
+            <li>Spring Boot 4: Cloud Gateway su WebFlux e Spring MVC</li>
+            <li>PostgreSQL con migrazioni Flyway</li>
+          </ul>
+          <ul class="case__repos" aria-label="Repository">
+            <li><a href="https://github.com/keviendamico/bff-gateway" target="_blank" rel="noopener">bff-gateway</a></li>
+            <li><a href="https://github.com/keviendamico/bff-authorization" target="_blank" rel="noopener">bff-authorization</a></li>
+          </ul>
+        </article>
+
+        <article class="case" aria-labelledby="case-kafka">
+          <h3 class="case__title" id="case-kafka">E-commerce event-driven su Kafka</h3>
+          <p class="case__lede">Una saga coreografata: nessun orchestratore, ogni servizio reagisce a un evento e ne pubblica un altro.</p>
+
+          <figure class="chain">
+            <ol class="chain__list">
+              <li class="chain__node">
+                <strong>order-service</strong>
+                <span>API REST, punto d'ingresso</span>
+              </li>
+              <li class="chain__edge"><code>order.created</code></li>
+              <li class="chain__node">
+                <strong>inventory-service</strong>
+                <span>verifica e riserva lo stock</span>
+              </li>
+              <li class="chain__edge"><code>stock.reserved</code> <span class="chain__alt">oppure <code>stock.failed</code></span></li>
+              <li class="chain__node">
+                <strong>payment-service</strong>
+                <span>simula il gateway di pagamento</span>
+              </li>
+              <li class="chain__edge"><code>payment.confirmed</code> <span class="chain__alt">oppure <code>payment.failed</code></span></li>
+              <li class="chain__node chain__node--key">
+                <strong>notification-service</strong>
+                <span>ascolta esiti e fallimenti, invia le email</span>
+              </li>
+            </ol>
+            <figcaption class="visually-hidden">Flusso: order-service pubblica order.created; inventory-service pubblica stock.reserved o stock.failed; payment-service pubblica payment.confirmed o payment.failed; notification-service consuma gli esiti.</figcaption>
+          </figure>
+
+          <ul class="case__points">
+            <li>Schemi Avro condivisi in una libreria Maven, con Schema Registry</li>
+            <li>Topic con 3 partizioni e 3 repliche</li>
+            <li>Configurazione centralizzata con Config Server, Spring Boot 4</li>
+          </ul>
+          <ul class="case__repos" aria-label="Repository">
+            <li><a href="https://github.com/keviendamico/ecommerce-ms-order-service" target="_blank" rel="noopener">order-service</a></li>
+            <li><a href="https://github.com/keviendamico/ecommerce-ms-inventory-service" target="_blank" rel="noopener">inventory-service</a></li>
+            <li><a href="https://github.com/keviendamico/ecommerce-ms-payment-service" target="_blank" rel="noopener">payment-service</a></li>
+            <li><a href="https://github.com/keviendamico/ecommerce-ms-notification-service" target="_blank" rel="noopener">notification-service</a></li>
+            <li><a href="https://github.com/keviendamico/ecommerce-ms-shared-events" target="_blank" rel="noopener">shared-events</a></li>
+            <li><a href="https://github.com/keviendamico/ecommerce-monorepo-kafka" target="_blank" rel="noopener">monorepo</a></li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
     <section id="projects" class="section container">
-      <h2 class="section__title">Progetti</h2>
+      <h2 class="section__title">Altri progetti su GitHub</h2>
       <p class="section__subtitle">
-        Selezione di progetti pubblici dal mio
+        Il resto dei repository pubblici dal mio
         <a href="https://github.com/keviendamico" target="_blank" rel="noopener">GitHub</a>,
-        fetch in tempo reale.
+        aggiornati automaticamente ogni giorno.
       </p>
       <div id="projects-grid" class="projects-grid" aria-live="polite">
         <p class="projects-status">Caricamento progetti da GitHub…</p>
