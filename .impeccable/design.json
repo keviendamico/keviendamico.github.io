@@ -1,0 +1,167 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-01T00:00:00Z",
+  "title": "Design System: Kevien Damico",
+  "extensions": {
+    "colorMeta": {
+      "canvas": { "role": "neutral", "displayName": "Canvas", "canonical": "#0d1117", "cssVar": "--bg", "light": "#fafafa", "tonalRamp": ["#080b11", "#20242b", "#3b4047", "#595e66", "#787e86", "#999fa7", "#bfc5cd", "#e9eff8"] },
+      "canvas-recessed": { "role": "neutral", "displayName": "Canvas Recessed", "canonical": "#151b23", "cssVar": "--bg-alt", "light": "#f0f2f5", "tonalRamp": ["#060b13", "#1e252d", "#3a4049", "#575e68", "#767e88", "#979faa", "#bdc5d0", "#e7effb"] },
+      "surface": { "role": "neutral", "displayName": "Surface", "canonical": "#1c232d", "cssVar": "--surface", "light": "#ffffff", "tonalRamp": ["#060b14", "#1d242f", "#39404b", "#565e6a", "#757e8a", "#969fac", "#bcc5d2", "#e6effd"] },
+      "hairline": { "role": "neutral", "displayName": "Hairline", "canonical": "#2b3440", "cssVar": "--border", "light": "#dde2e8", "tonalRamp": ["#050b15", "#1c2530", "#37414d", "#555e6c", "#747e8c", "#959fae", "#bac5d4", "#e4f0ff"] },
+      "ink": { "role": "neutral", "displayName": "Ink", "canonical": "#e6edf3", "cssVar": "--text", "light": "#1c232d", "tonalRamp": ["#070c10", "#202529", "#3b4145", "#585e63", "#787e83", "#999fa5", "#bec5cb", "#e8eff5"] },
+      "ink-muted": { "role": "neutral", "displayName": "Ink Muted", "canonical": "#9aa7b2", "cssVar": "--text-muted", "light": "#545e6b", "tonalRamp": ["#040c14", "#1b252e", "#36414b", "#535f69", "#737f8a", "#93a0ab", "#b9c6d1", "#e3f1fc"] },
+      "signal-blue": { "role": "primary", "displayName": "Signal Blue", "canonical": "#4f8fe8", "cssVar": "--accent", "light": "#1f6fd6", "tonalRamp": ["#000048", "#001869", "#003a8c", "#1a5baf", "#3d7dd4", "#5e9ff9", "#83c6ff", "#adf1ff"] },
+      "signal-blue-bright": { "role": "primary", "displayName": "Signal Blue Bright", "canonical": "#79b8ff", "cssVar": "--accent-strong", "light": "#0b5394", "tonalRamp": ["#00003b", "#00205c", "#003f7d", "#205f9f", "#4380c3", "#64a2e8", "#89c9ff", "#b3f4ff"] },
+      "on-signal": { "role": "neutral", "displayName": "On Signal", "canonical": "#ffffff", "light": "#ffffff" },
+      "gate-green": { "role": "secondary", "displayName": "Gate Green", "canonical": "#3fb950", "cssVar": "--gate (scoped to the featured section)", "light": "#1a7f37", "tonalRamp": ["#001600", "#003300", "#005200", "#00721e", "#349441", "#59b662", "#80de87", "#aaffb0"] },
+      "gate-green-wash": { "role": "secondary", "displayName": "Gate Green Wash", "canonical": "rgba(63, 185, 80, 0.14)", "cssVar": "--gate-soft (scoped to the featured section)", "light": "rgba(26, 127, 55, 0.1)" },
+      "dot-neutral": { "role": "neutral", "displayName": "Dot Neutral", "canonical": "#8b949e", "cssVar": "--dot-color fallback", "tonalRamp": ["#060c13", "#1e252d", "#394149", "#565f68", "#767e88", "#969faa", "#bcc5d0", "#e6f0fb"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "The name in the hero, once." },
+      "headline": { "displayName": "Headline", "purpose": "Section titles." },
+      "title": { "displayName": "Title", "purpose": "Case-study titles; 1.3rem on secondary cases, clamped up to 1.5rem on the lead case; balanced wrap." },
+      "title-sm": { "displayName": "Title Small", "purpose": "Project card titles and timeline roles." },
+      "body": { "displayName": "Body", "purpose": "Prose in muted ink at a 42-46rem measure." },
+      "label": { "displayName": "Label", "purpose": "Buttons, tabs, nav links, inline actions (0.85-0.95rem, 600)." },
+      "meta": { "displayName": "Meta", "purpose": "Card meta, flow descriptions, board text, captions (0.7-0.8rem); counts use tabular numerals." },
+      "mono": { "displayName": "Mono", "purpose": "Service, topic and repository identifiers only, inside the featured section." }
+    },
+    "shadows": [
+      { "name": "board-lift", "value": "0 18px 40px -24px rgba(0, 0, 0, 0.6)", "purpose": "Demo kanban frame, presented as an object on the page." },
+      { "name": "card-lift", "value": "0 8px 18px -10px rgba(0, 0, 0, 0.55)", "purpose": "The single approval-column card on the demo board, with a green border and -2px offset." },
+      { "name": "dialog", "value": "0 30px 80px -30px rgba(0, 0, 0, 0.7)", "purpose": "Full-diagram viewer; backdrop rgba(1, 4, 9, 0.72)." },
+      { "name": "token", "value": "0 1px 3px rgba(0, 0, 0, 0.5)", "purpose": "The dot travelling along the pipeline track." }
+    ],
+    "motion": [
+      { "name": "state", "value": "0.15s ease", "purpose": "Hover lift (-1px buttons, -2px cards) and color/border changes." },
+      { "name": "toggle", "value": "0.2s ease", "purpose": "Nav toggle bars morphing into an X." },
+      { "name": "flow-token", "value": "9s cubic-bezier(0.16, 1, 0.3, 1) infinite", "purpose": "Token runs the pipeline track, waits at the gate (46-74%), then finishes." },
+      { "name": "flow-gate", "value": "9s ease-out infinite", "purpose": "Gate pulses a 7px green-wash ring twice, then fills solid green; desktop only (min-width 881px)." },
+      { "name": "reduced-motion", "value": "prefers-reduced-motion: reduce", "purpose": "Disables smooth scroll and flow animations; gate shown filled." }
+    ],
+    "breakpoints": [
+      { "name": "stack-sm", "value": "480px", "purpose": "Board columns and actor list stack." },
+      { "name": "mobile", "value": "640px", "purpose": "Featured project card un-spans; viewer goes full-screen." },
+      { "name": "nav", "value": "720px", "purpose": "Nav collapses behind toggle." },
+      { "name": "flow", "value": "880px", "purpose": "Flow becomes vertical; case layouts stack." },
+      { "name": "container", "value": "1040px", "purpose": "Max content width (--max-width)." }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Main call to action (e.g. view projects).",
+      "html": "<a class=\"ds-btn ds-btn-primary\" href=\"#\">Vedi i progetti</a>",
+      "css": ".ds-btn { display: inline-block; padding: 0.55rem 1.1rem; border-radius: var(--radius, 10px); text-decoration: none; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 0.95rem; font-weight: 600; border: 1px solid transparent; transition: transform 0.15s ease, background 0.15s ease; } .ds-btn:hover { transform: translateY(-1px); } .ds-btn:focus-visible { outline: 2px solid var(--accent-strong, #79b8ff); outline-offset: 2px; } .ds-btn-primary { background: var(--accent, #4f8fe8); color: #fff; }"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Secondary actions: GitHub, contact, CV download.",
+      "html": "<a class=\"ds-btn-ghost\" href=\"#\">GitHub</a>",
+      "css": ".ds-btn-ghost { display: inline-block; padding: 0.55rem 1.1rem; border-radius: var(--radius, 10px); text-decoration: none; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 0.95rem; font-weight: 600; border: 1px solid var(--border, #2b3440); color: var(--text, #e6edf3); background: transparent; transition: transform 0.15s ease, background 0.15s ease; } .ds-btn-ghost:hover { transform: translateY(-1px); } .ds-btn-ghost:focus-visible { outline: 2px solid var(--accent-strong, #79b8ff); outline-offset: 2px; }"
+    },
+    {
+      "name": "Navigation",
+      "kind": "nav",
+      "refersTo": "nav",
+      "description": "Sticky blurred header with monogram, muted links and the CV ghost button.",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-nav-brand\" href=\"#\">KD</a><ul class=\"ds-nav-links\"><li><a href=\"#\">Chi sono</a></li><li><a href=\"#\">Competenze</a></li><li><a href=\"#\">Progetti</a></li></ul><a class=\"ds-nav-cv\" href=\"#\">Scarica CV</a></nav>",
+      "css": ".ds-nav { display: flex; align-items: center; gap: 1.5rem; padding: 0.85rem 1.25rem; background: rgba(13, 17, 23, 0.85); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border, #2b3440); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; } .ds-nav-brand { font-weight: 700; font-size: 1.1rem; text-decoration: none; color: var(--text, #e6edf3); } .ds-nav-links { list-style: none; display: flex; gap: 1.25rem; margin: 0; padding: 0; flex: 1; } .ds-nav-links a { text-decoration: none; color: var(--text-muted, #9aa7b2); font-size: 0.95rem; } .ds-nav-links a:hover { color: var(--text, #e6edf3); } .ds-nav-links a:focus-visible, .ds-nav-cv:focus-visible { outline: 2px solid var(--accent-strong, #79b8ff); outline-offset: 2px; } .ds-nav-cv { padding: 0.55rem 1.1rem; border-radius: 10px; border: 1px solid var(--border, #2b3440); color: var(--text, #e6edf3); text-decoration: none; font-size: 0.95rem; font-weight: 600; }"
+    },
+    {
+      "name": "Project Card",
+      "kind": "card",
+      "refersTo": "project-card",
+      "description": "GitHub repository card with language dots; lifts and turns blue on hover.",
+      "html": "<a class=\"ds-card\" href=\"#\"><h3 class=\"ds-card-title\">bff-gateway</h3><p class=\"ds-card-desc\">Spring Cloud Gateway con sessioni Redis e JWT interni RS256.</p><div class=\"ds-card-meta\"><span class=\"ds-lang\"><span class=\"ds-lang-dot\" style=\"background:#b07219\"></span>Java</span><span class=\"ds-lang\"><span class=\"ds-lang-dot\" style=\"background:#3178c6\"></span>TypeScript</span></div></a>",
+      "css": ".ds-card { display: flex; flex-direction: column; gap: 0.6rem; max-width: 320px; padding: 1.25rem; background: var(--surface, #1c232d); border: 1px solid var(--border, #2b3440); border-radius: var(--radius, 10px); color: var(--text, #e6edf3); text-decoration: none; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; transition: border-color 0.15s ease, transform 0.15s ease; } .ds-card:hover { border-color: var(--accent, #4f8fe8); transform: translateY(-2px); } .ds-card:focus-visible { outline: 2px solid var(--accent-strong, #79b8ff); outline-offset: 3px; } .ds-card-title { font-size: 1.05rem; font-weight: 700; margin: 0; } .ds-card-desc { color: var(--text-muted, #9aa7b2); font-size: 0.9rem; margin: 0; } .ds-card-meta { display: flex; gap: 1rem; font-size: 0.8rem; color: var(--text-muted, #9aa7b2); } .ds-lang { display: inline-flex; align-items: center; gap: 0.35rem; } .ds-lang-dot { width: 0.6rem; height: 0.6rem; border-radius: 50%; display: inline-block; }"
+    },
+    {
+      "name": "Repository Chip",
+      "kind": "chip",
+      "refersTo": "repo-chip",
+      "description": "Mono identifier chip linking to a repository.",
+      "html": "<a class=\"ds-repo\" href=\"#\">ecommerce-ms-order</a>",
+      "css": ".ds-repo { display: inline-block; font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace; font-size: 0.75rem; background: var(--bg-alt, #151b23); border: 1px solid var(--border, #2b3440); border-radius: 6px; padding: 0.2rem 0.5rem; text-decoration: none; color: var(--accent-strong, #79b8ff); transition: color 0.15s ease, border-color 0.15s ease; } .ds-repo:hover { color: var(--text, #e6edf3); border-color: var(--accent, #4f8fe8); } .ds-repo:focus-visible { outline: 2px solid var(--accent-strong, #79b8ff); outline-offset: 3px; }"
+    },
+    {
+      "name": "Segmented Tabs",
+      "kind": "custom",
+      "refersTo": "segmented-tab",
+      "description": "Route switcher above the pipeline flow.",
+      "html": "<div class=\"ds-tabs\" role=\"tablist\"><button class=\"ds-tab\" role=\"tab\" aria-selected=\"true\">Annunci</button><button class=\"ds-tab\" role=\"tab\" aria-selected=\"false\">Candidature spontanee</button></div>",
+      "css": ".ds-tabs { display: inline-flex; gap: 0.25rem; padding: 0.25rem; background: var(--bg, #0d1117); border: 1px solid var(--border, #2b3440); border-radius: 8px; } .ds-tab { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 0.85rem; font-weight: 600; padding: 0.35rem 0.85rem; border: 1px solid transparent; border-radius: 6px; background: none; color: var(--text-muted, #9aa7b2); cursor: pointer; transition: color 0.15s ease, background 0.15s ease; } .ds-tab:hover { color: var(--text, #e6edf3); } .ds-tab[aria-selected='true'] { background: var(--surface, #1c232d); border-color: var(--border, #2b3440); color: var(--text, #e6edf3); } .ds-tab:focus-visible { outline: 2px solid var(--accent-strong, #79b8ff); outline-offset: 2px; }"
+    },
+    {
+      "name": "Pipeline Flow",
+      "kind": "custom",
+      "refersTo": "diagram-frame",
+      "description": "Signature diagram: round blue nodes on a 2px track, the approval gate as a green rotated square.",
+      "html": "<div class=\"ds-flow\"><span class=\"ds-flow-track\"></span><ol class=\"ds-flow-stages\"><li><span class=\"ds-flow-node\"></span><strong>Classificazione AI</strong><span class=\"ds-flow-desc\">Domande strutturate e soglie</span></li><li><span class=\"ds-flow-node\"></span><strong>Lettera</strong><span class=\"ds-flow-desc\">Scritta dall'agente</span></li><li class=\"ds-gate\"><span class=\"ds-flow-node\"></span><strong>Approvazione</strong><span class=\"ds-flow-note\">umana</span></li><li><span class=\"ds-flow-node\"></span><strong>Invio</strong><span class=\"ds-flow-desc\">Gmail SMTP</span></li></ol></div>",
+      "css": ".ds-flow { --gate: #3fb950; --gate-soft: rgba(63, 185, 80, 0.14); position: relative; padding: 0.75rem 0.75rem 1rem; background: var(--bg-alt, #151b23); border: 1px solid var(--border, #2b3440); border-radius: var(--radius, 10px); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color: var(--text, #e6edf3); } .ds-flow-track { position: absolute; top: calc(0.75rem + 6px); left: 12.5%; right: 12.5%; height: 2px; background: var(--border, #2b3440); } .ds-flow-stages { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); position: relative; } .ds-flow-stages li { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 0.3rem; padding: 0 0.4rem; } .ds-flow-stages strong { font-size: 0.92rem; line-height: 1.25; } .ds-flow-node { width: 14px; height: 14px; border-radius: 50%; background: var(--bg-alt, #151b23); border: 2px solid var(--accent, #4f8fe8); margin-bottom: 0.55rem; } .ds-flow-desc { font-size: 0.8rem; line-height: 1.4; color: var(--text-muted, #9aa7b2); } .ds-flow-note { font-size: 0.72rem; font-weight: 600; color: var(--accent-strong, #79b8ff); } .ds-gate .ds-flow-node { width: 22px; height: 22px; margin-top: -4px; margin-bottom: calc(0.55rem - 4px); border-radius: 5px; transform: rotate(45deg); border-color: var(--gate); background: var(--gate-soft); } .ds-gate strong, .ds-gate .ds-flow-note { color: var(--gate); }"
+    },
+    {
+      "name": "Service Chain",
+      "kind": "custom",
+      "refersTo": "inner-node",
+      "description": "Vertical chain of mono-named service nodes joined by labelled 2px edges.",
+      "html": "<div class=\"ds-chain\"><div class=\"ds-chain-node\"><strong class=\"ds-plain\">SPA nel browser</strong></div><div class=\"ds-chain-edge\"><b>cookie HTTP-only</b></div><div class=\"ds-chain-node ds-key\"><strong>bff-gateway</strong><span>sessione Redis</span></div><div class=\"ds-chain-edge ds-last\">JWT <code>RS256</code></div></div>",
+      "css": ".ds-chain { padding: 1.1rem 1.1rem 1.25rem; background: var(--bg-alt, #151b23); border: 1px solid var(--border, #2b3440); border-radius: var(--radius, 10px); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color: var(--text, #e6edf3); } .ds-chain-node { background: var(--surface, #1c232d); border: 1px solid var(--border, #2b3440); border-radius: 8px; padding: 0.6rem 0.8rem; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.15rem 0.6rem; } .ds-chain-node strong { font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace; font-size: 0.85rem; } .ds-chain-node strong.ds-plain { font-family: inherit; font-size: 0.9rem; } .ds-chain-node span { font-size: 0.8rem; color: var(--text-muted, #9aa7b2); } .ds-key { border-color: var(--accent, #4f8fe8); } .ds-chain-edge { position: relative; margin-left: 1.25rem; padding: 0.6rem 0 0.6rem 1.1rem; font-size: 0.78rem; color: var(--text-muted, #9aa7b2); border-left: 2px solid var(--border, #2b3440); } .ds-chain-edge::after { content: ''; position: absolute; bottom: -1px; left: -6px; border: 5px solid transparent; border-top: 6px solid var(--border, #2b3440); border-bottom: 0; } .ds-chain-edge b { font-weight: 600; color: var(--accent-strong, #79b8ff); } .ds-chain-edge code { font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace; font-size: 0.78rem; color: var(--accent-strong, #79b8ff); } .ds-last { border-left-style: dashed; padding-bottom: 0.1rem; } .ds-last::after { display: none; }"
+    },
+    {
+      "name": "Status Chips",
+      "kind": "chip",
+      "refersTo": "status-chip",
+      "description": "Pill chips on the demo board; the gate variant marks the approval step.",
+      "html": "<span class=\"ds-chip\">bozza</span> <span class=\"ds-chip ds-chip-gate\">da approvare</span>",
+      "css": ".ds-chip { display: inline-block; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 0.66rem; font-weight: 600; padding: 0.1rem 0.4rem; border-radius: 999px; background: var(--bg-alt, #151b23); border: 1px solid var(--border, #2b3440); color: var(--text-muted, #9aa7b2); } .ds-chip-gate { background: rgba(63, 185, 80, 0.14); border-color: transparent; color: #3fb950; }"
+    },
+    {
+      "name": "Viewer Tool Button",
+      "kind": "button",
+      "refersTo": "tool-button",
+      "description": "Compact toolbar button in the diagram dialog.",
+      "html": "<button class=\"ds-tool\" type=\"button\" aria-label=\"Ingrandisci\">+</button> <button class=\"ds-tool ds-tool-text\" type=\"button\">Adatta</button>",
+      "css": ".ds-tool { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 0.85rem; font-weight: 600; min-width: 2rem; height: 2rem; padding: 0 0.5rem; display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--border, #2b3440); border-radius: 6px; background: var(--surface, #1c232d); color: var(--text, #e6edf3); cursor: pointer; } .ds-tool:hover { border-color: var(--accent, #4f8fe8); } .ds-tool:focus-visible { outline: 2px solid var(--accent-strong, #79b8ff); outline-offset: 2px; } .ds-tool-text { padding: 0 0.7rem; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Readable Repository",
+    "overview": "The site is built to feel like the place its audience already reads code: a GitHub-dark canvas, a single blue signal, hairline borders, flat panels, and the same colored language dots that sit beside every repository. Nothing is decorative. Every visual either names a technology or explains how a system works: flows with nodes and a moving token, chains of services joined by labelled edges, a kanban board reproduced at small scale.\n\nDensity is calm and document-like. A single centered column (1040px max) carries short sections separated by generous vertical padding, and the text sits in muted grey so the white headings, blue links and green approval marks stand out. The page follows the visitor's OS theme: dark is the reference, and a light palette swaps every neutral and darkens both blues and the green without changing any structure.\n\nThe featured-projects section is where the system gets its signature. It adds a reserved green for the human-approval step, a monospace voice limited to service, topic and repository names, and diagram primitives (round nodes on a 2px track, a rotated-square gate, dashed loops and terminal edges) that all recur from the same few tokens.",
+    "keyCharacteristics": [
+      "GitHub-dark neutrals with a full light-mode mirror via `prefers-color-scheme`.",
+      "One blue for action and emphasis; green appears only where a human approves.",
+      "Flat, hairline-bordered surfaces layered by tone, not shadow.",
+      "System sans for everything; mono only for identifiers.",
+      "Diagrams built from CSS primitives: round nodes, a 2px track, chevron-tipped edges, dashed loops.",
+      "Colored circular dots identify languages and technologies."
+    ],
+    "rules": [
+      { "name": "The One Signal Rule", "body": "Blue is the only accent for action and emphasis: the darker value fills or outlines, the brighter value is used for text. Never introduce a second interactive hue.", "section": "colors" },
+      { "name": "The Gate Rule", "body": "Green means \"a human approves here.\" It never marks success, status, or decoration elsewhere on the page.", "section": "colors" },
+      { "name": "The Language Dot Rule", "body": "Technologies are marked by a small circle (0.55-0.6rem) in their recognisable brand or GitHub-linguist color, set through `--dot-color`; unknown ones fall back to Dot Neutral. The dot is the only place external brand colors enter the page.", "section": "colors" },
+      { "name": "The Identifier Rule", "body": "Monospace is used only for real identifiers: service names in chain nodes, topics and endpoints on edges, repository chips. Plain-language labels inside the same diagrams stay in sans.", "section": "typography" },
+      { "name": "The Flat-By-Default Rule", "body": "Panels and cards are flat at rest. A shadow means \"this is an object placed on the page\" (a board, a dialog, a lifted card), never generic emphasis.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do take every color from the custom properties so the light scheme follows automatically.",
+      "Do layer depth as Canvas, Canvas Recessed, Surface, each with a 1px hairline.",
+      "Do use the darker blue for fills and outlines and the brighter blue for text and focus rings.",
+      "Do reserve Gate Green and its wash for the human-approval step.",
+      "Do mark languages and technologies with a small circle in their brand color via `--dot-color`, falling back to #8b949e.",
+      "Do step radii down as elements nest: 10px, 8px, 6px.",
+      "Do answer hover with a 1-2px lift and a blue border, over 0.15s.",
+      "Do stop animations under `prefers-reduced-motion` and show the end state."
+    ],
+    "donts": [
+      "Don't introduce a second accent hue or use green for success or decoration.",
+      "Don't set prose, headings or plain labels in monospace; mono is for identifiers only.",
+      "Don't add shadows to flat cards or panels for emphasis."
+    ]
+  }
+}

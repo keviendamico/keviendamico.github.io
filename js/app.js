@@ -144,6 +144,15 @@ function buildGroupedProjects(repos) {
   });
 }
 
+// GitHub-style repository title: repo icon, name, visibility badge.
+const REPO_ICON =
+  '<svg class="repo-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" aria-hidden="true">' +
+  '<path d="M3 2.5h8.5v9H4.25A1.25 1.25 0 0 0 3 12.75z"/><path d="M3 12.75A1.25 1.25 0 0 0 4.25 14H11.5"/><path d="M5.5 11.5v3l1-.6 1 .6v-3"/></svg>';
+
+function renderRepoTitle(name) {
+  return `<h3 class="project-card__title">${REPO_ICON}<span class="project-card__name">${name}</span><span class="repo-badge">Public</span></h3>`;
+}
+
 function renderFeaturedCard(project) {
   const subRepoLinks = project.subRepos
     .map((r) => `<li><a href="${r.html_url}" target="_blank" rel="noopener">${r.name.replace('ecommerce-', '')}</a></li>`)
@@ -151,7 +160,7 @@ function renderFeaturedCard(project) {
 
   return `
     <div class="project-card project-card--featured">
-      <h3 class="project-card__title">${project.title}</h3>
+      ${renderRepoTitle(project.title)}
       <p class="project-card__desc">${project.description}</p>
       <ul class="project-card__subrepos">${subRepoLinks}</ul>
       <div class="project-card__meta">
@@ -167,7 +176,7 @@ function renderRepoCard(repo) {
   const description = repo.description || 'No description available.';
   return `
     <a class="project-card" href="${repo.html_url}" target="_blank" rel="noopener">
-      <h3 class="project-card__title">${repo.name}</h3>
+      ${renderRepoTitle(repo.name)}
       <p class="project-card__desc">${description}</p>
       <div class="project-card__meta">
         ${renderLangDots(repo.languages)}

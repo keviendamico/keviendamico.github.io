@@ -26,8 +26,8 @@
 
   <header class="site-header">
     <nav class="nav container">
-      <a class="nav__brand" href="#top">KD</a>
-      <a class="btn btn--ghost nav__cv" href="kevien_damico_cv.pdf" download>Scarica CV</a>
+      <a class="nav__brand" href="#top"><span class="nav__mark">KD</span><span class="nav__handle">keviendamico</span></a>
+      <a class="btn btn--ghost nav__cv" href="kevien_damico_cv.pdf" download><svg class="nav__dl" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.5v7.5M4.75 7 8 10.25 11.25 7M3 13.25h10"/></svg>Scarica CV</a>
       <button class="nav__toggle" id="navToggle" aria-label="Apri menu" aria-expanded="false" aria-controls="navLinks">
         <span class="nav__toggle-bar"></span>
         <span class="nav__toggle-bar"></span>
@@ -46,148 +46,162 @@
   <main id="top">
 
     <section class="hero container">
-      <img class="hero__avatar" id="avatar" src="img/kevien-damico-reduced.jpg" alt="Foto di Kevien Damico"
-           onerror="this.style.display='none'">
-      <p class="hero__eyebrow">Hello, World! Sono</p>
+      <img class="hero__avatar" id="avatar" src="img/kevien-damico-reduced.jpg" alt="Foto di Kevien Damico" onerror="this.style.display='none'">
+      <p class="hero__hello">Hello, World! Sono</p>
       <h1 class="hero__name">Kevien Damico</h1>
-      <p class="hero__role">Backend Developer - Java | Node.js (TypeScript)</p>
-      <p class="hero__pitch">
-        Freelance a P.IVA · Full-remote. Sviluppo API REST, microservizi e integrazioni tra sistemi,
-        con architetture distribuite basate su messaggistica asincrona (Kafka, RabbitMQ) e infrastruttura AWS.
-      </p>
+      <p class="hero__role">Backend Developer - Java | Node.js</p>
+      <ul class="hero__meta">
+        <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4.5" width="12" height="9" rx="1.5"/><path d="M5.5 4.5V3.2c0-.4.3-.7.7-.7h3.6c.4 0 .7.3.7.7v1.3"/></svg>Freelance a P.IVA</li>
+        <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><circle cx="8" cy="8" r="5.75"/><path d="M2.5 8h11M8 2.25c1.6 1.6 2.4 3.5 2.4 5.75S9.6 12.15 8 13.75C6.4 12.15 5.6 10.25 5.6 8S6.4 3.85 8 2.25z"/></svg>Full-remote</li>
+        <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 4.5 2 8l3.5 3.5M10.5 4.5 14 8l-3.5 3.5"/></svg>API REST · microservizi · AWS</li>
+      </ul>
       <div class="hero__actions">
-        <a class="btn btn--primary" href="#featured">Vedi i progetti</a>
-        <a class="btn btn--ghost" href="https://github.com/keviendamico" target="_blank" rel="noopener">GitHub</a>
-        <a class="btn btn--ghost" href="mailto:keviendamico@outlook.it">Contattami</a>
+        <a class="btn btn--ghost" href="https://github.com/keviendamico" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 .2a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.81.06 1.23.83 1.23.83.72 1.23 1.88.87 2.34.67.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.03 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.66 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 .2z"/></svg>GitHub</a>
+        <a class="btn btn--ghost" href="https://www.linkedin.com/in/kevien-damico/" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M13.6 1H2.4C1.63 1 1 1.6 1 2.35v11.3C1 14.4 1.63 15 2.4 15h11.2c.77 0 1.4-.6 1.4-1.35V2.35C15 1.6 14.37 1 13.6 1zM5.15 12.93H3.07V6.25h2.08v6.68zM4.1 5.33a1.2 1.2 0 1 1 0-2.4 1.2 1.2 0 0 1 0 2.4zm8.83 7.6h-2.07V9.68c0-.77-.02-1.77-1.08-1.77-1.08 0-1.25.84-1.25 1.71v3.31H6.46V6.25h1.99v.91h.03c.28-.52.95-1.08 1.96-1.08 2.1 0 2.49 1.38 2.49 3.18v3.67z"/></svg>LinkedIn</a>
+        <a class="btn btn--primary" href="mailto:keviendamico@outlook.it"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" aria-hidden="true"><rect x="1.75" y="3.25" width="12.5" height="9.5" rx="1.5"/><path d="m2.5 4.5 5.5 4 5.5-4"/></svg>Contattami</a>
       </div>
     </section>
 
-    <section id="about" class="section container">
+
+
+    <section id="about" class="section container about">
       <h2 class="section__title">Chi sono</h2>
-      <p class="about__text">
-        Sviluppatore backend con 5 anni di esperienza su API REST, microservizi e integrazioni tra sistemi,
-        principalmente con Java/Spring Boot e Node.js/TypeScript (AdonisJS). Progetto e realizzo architetture
-        distribuite basate su messaggistica asincrona (Kafka, RabbitMQ) e job orchestration (Quartz, BullMQ),
-        con persistenza su database relazionali e NoSQL (PostgreSQL, MySQL, Oracle, DB2, MongoDB, Elasticsearch).
-      </p>
-      <p class="about__text">
-        Lato infrastruttura gestisco ambienti AWS end-to-end (EC2, RDS, ElastiCache, S3, CloudFront, IAM,
-        EventBridge), con attività di cost optimization, hardening e migrazione di carichi tra cloud e server
-        self-hosted, oltre a Docker e pipeline CI/CD su GitHub Actions. Mi sto preparando per la certificazione
-        AWS Certified Solutions Architect.
-      </p>
-      <p class="about__text">
-        Ho esperienza su domini eterogenei: pubblica amministrazione, sanità pubblica, sociale, localizzazione
-        e traduzione con connettori verso CMS e TMS (Contentful, Contentstack, XTM, Zendesk), ERP. Seguo
-        l'intero ciclo di vita del software in contesti Agile, dall'analisi al rilascio, e collaboro con
-        software house e clienti finali su progetti a medio-lungo termine, in autonomia o in team già strutturati.
-      </p>
+      <div class="readme">
+        <div class="readme__bar">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 2.75h4a1.75 1.75 0 0 1 1.5.85 1.75 1.75 0 0 1 1.5-.85h4v9.5h-4.25a1.25 1.25 0 0 0-1.25 1.25 1.25 1.25 0 0 0-1.25-1.25H2.5z"/><path d="M8 3.6v9.9"/></svg>
+          README.md
+        </div>
+        <div class="readme__body">
+          <p>
+            <strong>Backend.</strong>
+            Sviluppatore backend con 5 anni di esperienza su API REST, microservizi e integrazioni tra sistemi,
+            principalmente con Java/Spring Boot e Node.js/TypeScript (AdonisJS). Progetto e realizzo architetture
+            distribuite basate su messaggistica asincrona (Kafka, RabbitMQ) e job orchestration (Quartz, BullMQ),
+            con persistenza su database relazionali e NoSQL (PostgreSQL, MySQL, Oracle, DB2, MongoDB, Elasticsearch).
+          </p>
+          <p>
+            <strong>Infrastruttura.</strong>
+            Lato infrastruttura gestisco ambienti AWS end-to-end (EC2, RDS, ElastiCache, S3, CloudFront, IAM,
+            EventBridge), con attività di cost optimization, hardening e migrazione di carichi tra cloud e server
+            self-hosted, oltre a Docker e pipeline CI/CD su GitHub Actions.
+            Mi sto preparando per la certificazione AWS Certified Solutions Architect.
+          </p>
+          <p>
+            <strong>Domini.</strong>
+            Ho esperienza su domini eterogenei: pubblica amministrazione, sanità pubblica, sociale, localizzazione
+            e traduzione con connettori verso CMS e TMS (Contentful, Contentstack, XTM, Zendesk), ERP. Seguo
+            l'intero ciclo di vita del software in contesti Agile, dall'analisi al rilascio, e collaboro con
+            software house e clienti finali su progetti a medio-lungo termine, in autonomia o in team già strutturati.
+          </p>
+        </div>
+      </div>
     </section>
+
 
     <section id="skills" class="section container">
       <h2 class="section__title">Competenze</h2>
       <div class="skills-grid">
         <div class="skills-col">
-          <div class="skill-group">
-            <h3>Linguaggi</h3>
-            <ul class="tag-list">
-              <li style="--dot-color:#b07219">Java</li>
-              <li style="--dot-color:#3178c6">TypeScript</li>
-              <li style="--dot-color:#f1e05a">JavaScript</li>
+          <div class="skill-box">
+            <h3 class="skill-box__head">Linguaggi<span class="skill-box__count">3</span></h3>
+            <ul class="skill-box__list">
+              <li class="skill" style="--dot-color:#b07219">Java</li>
+              <li class="skill" style="--dot-color:#3178c6">TypeScript</li>
+              <li class="skill" style="--dot-color:#f1e05a">JavaScript</li>
             </ul>
           </div>
-          <div class="skill-group">
-            <h3>Framework &amp; Librerie</h3>
-            <ul class="tag-list">
-              <li style="--dot-color:#6db33f">Spring</li>
-              <li style="--dot-color:#5a45ff">AdonisJS</li>
-              <li style="--dot-color:#dd0031">Angular</li>
-              <li style="--dot-color:#fc5d0d">Camunda</li>
-              <li style="--dot-color:#8b949e">Quartz Scheduler</li>
-              <li style="--dot-color:#8b949e">BullMQ</li>
-              <li style="--dot-color:#005f0f">Thymeleaf</li>
-              <li style="--dot-color:#8b949e">Handlebars</li>
-              <li style="--dot-color:#8b949e">Mustache</li>
-              <li style="--dot-color:#8b949e">Jasper Report</li>
-              <li style="--dot-color:#7952b3">Bootstrap</li>
+          <div class="skill-box">
+            <h3 class="skill-box__head">Framework &amp; Librerie<span class="skill-box__count">11</span></h3>
+            <ul class="skill-box__list">
+              <li class="skill" style="--dot-color:#6db33f">Spring</li>
+              <li class="skill" style="--dot-color:#5a45ff">AdonisJS</li>
+              <li class="skill" style="--dot-color:#dd0031">Angular</li>
+              <li class="skill" style="--dot-color:#fc5d0d">Camunda</li>
+              <li class="skill" style="--dot-color:#8b949e">Quartz Scheduler</li>
+              <li class="skill" style="--dot-color:#8b949e">BullMQ</li>
+              <li class="skill" style="--dot-color:#005f0f">Thymeleaf</li>
+              <li class="skill" style="--dot-color:#8b949e">Handlebars</li>
+              <li class="skill" style="--dot-color:#8b949e">Mustache</li>
+              <li class="skill" style="--dot-color:#8b949e">Jasper Report</li>
+              <li class="skill" style="--dot-color:#7952b3">Bootstrap</li>
             </ul>
           </div>
-          <div class="skill-group">
-            <h3>Infrastructure / DevOps</h3>
-            <ul class="tag-list">
-              <li style="--dot-color:#ff9900">AWS</li>
-              <li style="--dot-color:#2496ed">Docker</li>
-              <li style="--dot-color:#2088ff">GitHub Actions</li>
-              <li style="--dot-color:#8b949e">Openship</li>
-              <li style="--dot-color:#f05032">Git</li>
-            </ul>
-          </div>
-        </div>
-        <div class="skills-col">
-          <div class="skill-group">
-            <h3>Cloud AWS</h3>
-            <ul class="tag-list">
-              <li style="--dot-color:#ff9900">EC2</li>
-              <li style="--dot-color:#ff9900">Lambda</li>
-              <li style="--dot-color:#ff9900">ECS</li>
-              <li style="--dot-color:#ff9900">EKS</li>
-              <li style="--dot-color:#ff9900">ECR</li>
-              <li style="--dot-color:#ff9900">S3</li>
-              <li style="--dot-color:#ff9900">RDS</li>
-              <li style="--dot-color:#ff9900">DynamoDB</li>
-              <li style="--dot-color:#ff9900">ElastiCache</li>
-              <li style="--dot-color:#ff9900">SQS</li>
-              <li style="--dot-color:#ff9900">SNS</li>
-              <li style="--dot-color:#ff9900">EventBridge</li>
-              <li style="--dot-color:#ff9900">Kinesis Data Streams</li>
-              <li style="--dot-color:#ff9900">Data Firehose</li>
-              <li style="--dot-color:#ff9900">API Gateway</li>
-              <li style="--dot-color:#ff9900">CloudFront</li>
-              <li style="--dot-color:#ff9900">Route 53</li>
-              <li style="--dot-color:#ff9900">ELB</li>
-              <li style="--dot-color:#ff9900">VPC</li>
-              <li style="--dot-color:#ff9900">IAM</li>
-              <li style="--dot-color:#ff9900">Secrets Manager</li>
-              <li style="--dot-color:#ff9900">CloudWatch</li>
-              <li style="--dot-color:#ff9900">CloudFormation</li>
+          <div class="skill-box">
+            <h3 class="skill-box__head">Infrastructure / DevOps<span class="skill-box__count">5</span></h3>
+            <ul class="skill-box__list">
+              <li class="skill" style="--dot-color:#ff9900">AWS</li>
+              <li class="skill" style="--dot-color:#2496ed">Docker</li>
+              <li class="skill" style="--dot-color:#2088ff">GitHub Actions</li>
+              <li class="skill" style="--dot-color:#8b949e">Openship</li>
+              <li class="skill" style="--dot-color:#f05032">Git</li>
             </ul>
           </div>
         </div>
         <div class="skills-col">
-          <div class="skill-group">
-            <h3>Database</h3>
-            <ul class="tag-list">
-              <li style="--dot-color:#4479a1">MySQL</li>
-              <li style="--dot-color:#336791">PostgreSQL</li>
-              <li style="--dot-color:#47a248">MongoDB</li>
-              <li style="--dot-color:#f80000">OracleDB</li>
-              <li style="--dot-color:#0f62fe">DB2</li>
-              <li style="--dot-color:#00bfb3">Elasticsearch</li>
-              <li style="--dot-color:#dc382d">Redis</li>
+          <div class="skill-box">
+            <h3 class="skill-box__head">Cloud AWS<span class="skill-box__count">23</span></h3>
+            <ul class="skill-box__list">
+              <li class="skill" style="--dot-color:#ff9900">EC2</li>
+              <li class="skill" style="--dot-color:#ff9900">Lambda</li>
+              <li class="skill" style="--dot-color:#ff9900">ECS</li>
+              <li class="skill" style="--dot-color:#ff9900">EKS</li>
+              <li class="skill" style="--dot-color:#ff9900">ECR</li>
+              <li class="skill" style="--dot-color:#ff9900">S3</li>
+              <li class="skill" style="--dot-color:#ff9900">RDS</li>
+              <li class="skill" style="--dot-color:#ff9900">DynamoDB</li>
+              <li class="skill" style="--dot-color:#ff9900">ElastiCache</li>
+              <li class="skill" style="--dot-color:#ff9900">SQS</li>
+              <li class="skill" style="--dot-color:#ff9900">SNS</li>
+              <li class="skill" style="--dot-color:#ff9900">EventBridge</li>
+              <li class="skill" style="--dot-color:#ff9900">Kinesis Data Streams</li>
+              <li class="skill" style="--dot-color:#ff9900">Data Firehose</li>
+              <li class="skill" style="--dot-color:#ff9900">API Gateway</li>
+              <li class="skill" style="--dot-color:#ff9900">CloudFront</li>
+              <li class="skill" style="--dot-color:#ff9900">Route 53</li>
+              <li class="skill" style="--dot-color:#ff9900">ELB</li>
+              <li class="skill" style="--dot-color:#ff9900">VPC</li>
+              <li class="skill" style="--dot-color:#ff9900">IAM</li>
+              <li class="skill" style="--dot-color:#ff9900">Secrets Manager</li>
+              <li class="skill" style="--dot-color:#ff9900">CloudWatch</li>
+              <li class="skill" style="--dot-color:#ff9900">CloudFormation</li>
             </ul>
           </div>
-          <div class="skill-group">
-            <h3>Messaging / Streaming</h3>
-            <ul class="tag-list">
-              <li style="--dot-color:#231f20">Apache Kafka</li>
-              <li style="--dot-color:#ff6600">RabbitMQ</li>
+        </div>
+        <div class="skills-col">
+          <div class="skill-box">
+            <h3 class="skill-box__head">Database<span class="skill-box__count">7</span></h3>
+            <ul class="skill-box__list">
+              <li class="skill" style="--dot-color:#4479a1">MySQL</li>
+              <li class="skill" style="--dot-color:#336791">PostgreSQL</li>
+              <li class="skill" style="--dot-color:#47a248">MongoDB</li>
+              <li class="skill" style="--dot-color:#f80000">OracleDB</li>
+              <li class="skill" style="--dot-color:#0f62fe">DB2</li>
+              <li class="skill" style="--dot-color:#00bfb3">Elasticsearch</li>
+              <li class="skill" style="--dot-color:#dc382d">Redis</li>
             </ul>
           </div>
-          <div class="skill-group">
-            <h3>ORM / OM</h3>
-            <ul class="tag-list">
-              <li style="--dot-color:#8b949e">Hibernate</li>
-              <li style="--dot-color:#5a45ff">Lucid ORM</li>
-              <li style="--dot-color:#8b949e">MyBatis</li>
+          <div class="skill-box">
+            <h3 class="skill-box__head">Messaging / Streaming<span class="skill-box__count">2</span></h3>
+            <ul class="skill-box__list">
+              <li class="skill" style="--dot-color:#231f20">Apache Kafka</li>
+              <li class="skill" style="--dot-color:#ff6600">RabbitMQ</li>
             </ul>
           </div>
-          <div class="skill-group">
-            <h3>Auth / IdP / OIDC</h3>
-            <ul class="tag-list">
-              <li style="--dot-color:#8b949e">OAuth2 (PKCE)</li>
-              <li style="--dot-color:#4d4d4d">Keycloak</li>
-              <li style="--dot-color:#8b949e">SSO</li>
-              <li style="--dot-color:#8b949e">Federated Login</li>
+          <div class="skill-box">
+            <h3 class="skill-box__head">ORM / OM<span class="skill-box__count">3</span></h3>
+            <ul class="skill-box__list">
+              <li class="skill" style="--dot-color:#8b949e">Hibernate</li>
+              <li class="skill" style="--dot-color:#5a45ff">Lucid ORM</li>
+              <li class="skill" style="--dot-color:#8b949e">MyBatis</li>
+            </ul>
+          </div>
+          <div class="skill-box">
+            <h3 class="skill-box__head">Auth / IdP / OIDC<span class="skill-box__count">4</span></h3>
+            <ul class="skill-box__list">
+              <li class="skill" style="--dot-color:#8b949e">OAuth2 (PKCE)</li>
+              <li class="skill" style="--dot-color:#4d4d4d">Keycloak</li>
+              <li class="skill" style="--dot-color:#8b949e">SSO</li>
+              <li class="skill" style="--dot-color:#8b949e">Federated Login</li>
             </ul>
           </div>
         </div>
@@ -200,7 +214,7 @@
 
       <article class="case case--lead" aria-labelledby="case-pipeline">
         <header class="case__head">
-          <h3 class="case__title" id="case-pipeline">Pipeline di candidatura con AI e approvazione umana</h3>
+          <h3 class="case__title" id="case-pipeline"><svg class="repo-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" aria-hidden="true"><path d="M3 2.5h8.5v9H4.25A1.25 1.25 0 0 0 3 12.75z"/><path d="M3 12.75A1.25 1.25 0 0 0 4.25 14H11.5"/><path d="M5.5 11.5v3l1-.6 1 .6v-3"/></svg><span>Pipeline di candidatura con AI e approvazione umana</span><span class="repo-badge">Private</span></h3>
           <p class="case__lede">
             Un sistema in produzione, attivo 24/7 su un VPS, che automatizza la mia ricerca di lavoro: dalla raccolta
             degli annunci all'invio della candidatura. Il lavoro deterministico lo fa il codice, senza consumare token;
@@ -259,7 +273,7 @@
                 </li>
               </ol>
               <p class="flow__loop">
-                <span class="flow__loop-text">Ogni scarto salva il motivo. Il lunedì l'agente propone nuove soglie e filtri, e decido io cosa applicare.</span>
+                <span class="flow__loop-text"><svg class="flow__loop-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 8a5 5 0 0 1-8.6 3.5"/><path d="M3 8a5 5 0 0 1 8.6-3.5"/><path d="M11.8 1.8v2.9H8.9"/><path d="M4.2 14.2v-2.9h2.9"/></svg><strong>Ogni settimana.</strong> Ogni scarto salva il motivo. Il lunedì l'agente propone nuove soglie e filtri, e decido io cosa applicare.</span>
               </p>
             </div>
 
@@ -307,7 +321,7 @@
                 </li>
               </ol>
               <p class="flow__loop">
-                <span class="flow__loop-text">Le aziende tolte non tornano più nei lotti, e il motivo entra nella revisione del lunedì.</span>
+                <span class="flow__loop-text"><svg class="flow__loop-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 8a5 5 0 0 1-8.6 3.5"/><path d="M3 8a5 5 0 0 1 8.6-3.5"/><path d="M11.8 1.8v2.9H8.9"/><path d="M4.2 14.2v-2.9h2.9"/></svg><strong>Ogni settimana.</strong> Le aziende tolte non tornano più nei lotti, e il motivo entra nella revisione del lunedì.</span>
               </p>
             </div>
 
@@ -354,20 +368,6 @@
               <dt>Costi sotto controllo</dt>
               <dd>Deduplica prima di ogni passo a pagamento, circa 1.600 zone senza sovrapposizioni per le candidature spontanee, stop automatico vicino al limite di spesa.</dd>
             </div>
-            <div class="decisions__item decisions__item--actors">
-              <dt>Attori coinvolti</dt>
-              <dd>
-                <ul class="actors">
-                  <li><strong>Apify</strong><span>raccoglie gli annunci da LinkedIn e Indeed e le aziende da Google Maps</span></li>
-                  <li><strong>Multica</strong><span>la board self-hosted con il workflow a stati di ogni candidatura</span></li>
-                  <li><strong>Vercel AI</strong><span>classifica le offerte e verifica le aziende</span></li>
-                  <li><strong>Claude</strong><span>l'agente sulla board: scrive riepiloghi e lettere</span></li>
-                  <li class="actors__human"><strong>Kevien Damico</strong><span>human in the loop: approva, scarta e decide cosa cambiare</span></li>
-                  <li><strong>Resend</strong><span>invia il report giornaliero</span></li>
-                  <li><strong>Gmail</strong><span>invia le candidature a mio nome, con una password per le app</span></li>
-                </ul>
-              </dd>
-            </div>
           </dl>
 
           <figure class="board">
@@ -385,12 +385,12 @@
                 <div class="board__card board__card--lift">
                   <p class="board__role">Node.js / TypeScript Engineer</p>
                   <p class="board__meta">Scale-up · Ibrido, Milano</p>
-                  <span class="board__chip board__chip--accent">lettera pronta · IT</span>
+                  <span class="board__chip board__chip--accent">lettera pronta</span>
                 </div>
                 <div class="board__card">
                   <p class="board__role">Spring Boot Developer</p>
                   <p class="board__meta">Consulenza IT · Remoto</p>
-                  <span class="board__chip board__chip--accent">lettera pronta · EN</span>
+                  <span class="board__chip board__chip--accent">lettera pronta</span>
                 </div>
               </div>
               <div class="board__col">
@@ -408,6 +408,18 @@
             </figcaption>
           </figure>
         </div>
+        <section class="crew" aria-labelledby="crew-title">
+          <h4 class="crew__title" id="crew-title">Attori coinvolti</h4>
+          <ul class="crew__list">
+            <li class="crew__item"><strong>Apify</strong><span>raccoglie gli annunci da LinkedIn e Indeed e le aziende da Google Maps</span></li>
+            <li class="crew__item"><strong>Multica</strong><span>la board self-hosted con il workflow a stati di ogni candidatura</span></li>
+            <li class="crew__item"><strong>Vercel AI</strong><span>classifica le offerte e verifica le aziende</span></li>
+            <li class="crew__item"><strong>Claude</strong><span>l'agente sulla board: scrive riepiloghi e lettere</span></li>
+            <li class="crew__item"><strong>Resend</strong><span>invia il report giornaliero</span></li>
+            <li class="crew__item"><strong>Gmail</strong><span>invia le candidature a mio nome, con una password per le app</span></li>
+            <li class="crew__item crew__item--human"><strong>Kevien Damico</strong><span>human in the loop: approvo o scarto ogni candidatura spostando la card sulla board. Ogni scarto ha un motivo, che il lunedì diventa una proposta di nuove soglie e filtri: sono io a decidere se applicarla.</span></li>
+          </ul>
+        </section>
 
         <footer class="case__foot">
           <ul class="stack" aria-label="Stack tecnologico">
@@ -424,7 +436,7 @@
 
       <div class="case-pair">
         <article class="case" aria-labelledby="case-bff">
-          <h3 class="case__title" id="case-bff">BFF per una SPA protetta da Keycloak</h3>
+          <h3 class="case__title" id="case-bff"><svg class="repo-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" aria-hidden="true"><path d="M3 2.5h8.5v9H4.25A1.25 1.25 0 0 0 3 12.75z"/><path d="M3 12.75A1.25 1.25 0 0 0 4.25 14H11.5"/><path d="M5.5 11.5v3l1-.6 1 .6v-3"/></svg><span>BFF per una SPA protetta da Keycloak</span><span class="repo-badge">Public</span></h3>
           <p class="case__lede">Due servizi tra browser e backend: i token non arrivano mai al browser.</p>
 
           <figure class="chain">
@@ -461,7 +473,7 @@
         </article>
 
         <article class="case" aria-labelledby="case-kafka">
-          <h3 class="case__title" id="case-kafka">E-commerce event-driven su Kafka</h3>
+          <h3 class="case__title" id="case-kafka"><svg class="repo-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" aria-hidden="true"><path d="M3 2.5h8.5v9H4.25A1.25 1.25 0 0 0 3 12.75z"/><path d="M3 12.75A1.25 1.25 0 0 0 4.25 14H11.5"/><path d="M5.5 11.5v3l1-.6 1 .6v-3"/></svg><span>E-commerce event-driven su Kafka</span><span class="repo-badge">Public</span></h3>
           <p class="case__lede">Una saga coreografata: nessun orchestratore, ogni servizio reagisce a un evento e ne pubblica un altro.</p>
 
           <figure class="chain">
@@ -520,41 +532,41 @@
 
     <section id="experience" class="section container">
       <h2 class="section__title">Esperienza lavorativa</h2>
-      <ol class="timeline">
-        <li class="timeline__item">
-          <div class="timeline__meta">07/2026 — Attuale</div>
-          <h3>Backend / DevOps Engineer (freelance) · Beento</h3>
-          <p>Gestione dell'infrastruttura AWS per applicazioni backend in ambienti dev, staging e production:
-             audit di costi e sicurezza, scheduling di EC2 e RDS con EventBridge, revisione di ruoli e policy IAM,
-             e migrazione dei database PostgreSQL da RDS a istanze self-hosted (Openship).</p>
-        </li>
-        <li class="timeline__item">
-          <div class="timeline__meta">04/2026 — 07/2026</div>
-          <h3>Backend Developer · Rextart SRL</h3>
-          <p>Sviluppo di applicazioni web, API REST e microservizi in Java, con focus su architetture
-             distribuite e integrazione di sistemi, in contesti Agile.</p>
-        </li>
-        <li class="timeline__item">
-          <div class="timeline__meta">11/2021 — 04/2026</div>
-          <h3>Backend Developer · Humans.tech SRL</h3>
-          <p>Sviluppo di applicazioni web, API REST, plugin e connettori in Java e Node.js (TypeScript)
-             per pubblica amministrazione, sanità pubblica, una delle principali aziende mondiali di servizi
-             di traduzione e una piattaforma americana leader nel settore degli affitti.</p>
-        </li>
-        <li class="timeline__item">
-          <div class="timeline__meta">2021</div>
-          <h3>Formazione · Analista Programmatore</h3>
-          <p>Istituto CEFI (Roma)</p>
-        </li>
-      </ol>
+      <div class="glog">
+        <p class="glog__cmd"><span aria-hidden="true">$</span> git log --graph --career</p>
+        <ol class="glog__list">
+          <li class="glog__entry">
+            <p class="glog__line"><span class="glog__star">*</span> <span class="glog__sha">8ddb570</span> <span class="glog__ref">(HEAD -&gt; main)</span> <strong>Backend / DevOps Engineer (freelance) · Beento</strong></p>
+            <p class="glog__date">07/2026 — Attuale</p>
+            <p class="glog__body">Gestione dell'infrastruttura AWS per applicazioni backend in ambienti dev, staging e production: audit di costi e sicurezza, scheduling di EC2 e RDS con EventBridge, revisione di ruoli e policy IAM, e migrazione dei database PostgreSQL da RDS a istanze self-hosted (Openship).</p>
+          </li>
+          <li class="glog__entry">
+            <p class="glog__line"><span class="glog__star">*</span> <span class="glog__sha">d1b74ed</span> <strong>Backend Developer · Rextart SRL</strong></p>
+            <p class="glog__date">04/2026 — 07/2026</p>
+            <p class="glog__body">Sviluppo di applicazioni web, API REST e microservizi in Java, con focus su architetture distribuite e integrazione di sistemi, in contesti Agile.</p>
+          </li>
+          <li class="glog__entry">
+            <p class="glog__line"><span class="glog__star">*</span> <span class="glog__sha">91c8a93</span> <strong>Backend Developer · Humans.tech SRL</strong></p>
+            <p class="glog__date">11/2021 — 04/2026</p>
+            <p class="glog__body">Sviluppo di applicazioni web, API REST, plugin e connettori in Java e Node.js (TypeScript) per pubblica amministrazione, sanità pubblica, una delle principali aziende mondiali di servizi di traduzione e una piattaforma americana leader nel settore degli affitti.</p>
+          </li>
+          <li class="glog__entry">
+            <p class="glog__line"><span class="glog__star">*</span> <span class="glog__sha">28e1a74</span> <strong>Formazione · Analista Programmatore</strong></p>
+            <p class="glog__date">2021</p>
+            <p class="glog__body">Istituto CEFI (Roma)</p>
+          </li>
+        </ol>
+      </div>
     </section>
 
     <section id="contact" class="section container">
       <h2 class="section__title">Contatti</h2>
-      <div class="contact-links">
-        <a class="btn btn--primary" href="mailto:keviendamico@outlook.it">keviendamico@outlook.it</a>
-        <a class="btn btn--ghost" href="https://github.com/keviendamico" target="_blank" rel="noopener">github.com/keviendamico</a>
-      </div>
+      <ul class="cbox">
+        <li class="cbox__row"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" aria-hidden="true"><rect x="1.75" y="3.25" width="12.5" height="9.5" rx="1.5"/><path d="m2.5 4.5 5.5 4 5.5-4"/></svg><span class="cbox__label">Email</span><a class="cbox__value" href="mailto:keviendamico@outlook.it">keviendamico@outlook.it</a><a class="cbox__action cbox__action--primary" href="mailto:keviendamico@outlook.it">Scrivimi</a></li>
+        <li class="cbox__row"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 .2a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.81.06 1.23.83 1.23.83.72 1.23 1.88.87 2.34.67.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.03 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.66 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 .2z"/></svg><span class="cbox__label">GitHub</span><a class="cbox__value" href="https://github.com/keviendamico" target="_blank" rel="noopener">github.com/keviendamico</a><a class="cbox__action" href="https://github.com/keviendamico" target="_blank" rel="noopener">Apri profilo</a></li>
+        <li class="cbox__row"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M13.6 1H2.4C1.63 1 1 1.6 1 2.35v11.3C1 14.4 1.63 15 2.4 15h11.2c.77 0 1.4-.6 1.4-1.35V2.35C15 1.6 14.37 1 13.6 1zM5.15 12.93H3.07V6.25h2.08v6.68zM4.1 5.33a1.2 1.2 0 1 1 0-2.4 1.2 1.2 0 0 1 0 2.4zm8.83 7.6h-2.07V9.68c0-.77-.02-1.77-1.08-1.77-1.08 0-1.25.84-1.25 1.71v3.31H6.46V6.25h1.99v.91h.03c.28-.52.95-1.08 1.96-1.08 2.1 0 2.49 1.38 2.49 3.18v3.67z"/></svg><span class="cbox__label">LinkedIn</span><a class="cbox__value" href="https://www.linkedin.com/in/kevien-damico/" target="_blank" rel="noopener">linkedin.com/in/kevien-damico</a><a class="cbox__action" href="https://www.linkedin.com/in/kevien-damico/" target="_blank" rel="noopener">Apri profilo</a></li>
+        <li class="cbox__row"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" aria-hidden="true"><path d="M4 1.75h5.25L12.5 5v9.25H4z"/><path d="M9 1.75V5.25h3.5M6 8.5h4.5M6 11h4.5"/></svg><span class="cbox__label">Curriculum</span><a class="cbox__value" href="kevien_damico_cv.pdf" download>kevien_damico_cv.pdf</a><a class="cbox__action" href="kevien_damico_cv.pdf" download>Scarica</a></li>
+      </ul>
     </section>
 
   </main>

@@ -7,8 +7,9 @@ dist
 # Generated at deploy time by scripts/fetch-projects.mjs
 data/projects.json
 
-# Impeccable review captures
+# Impeccable local state (review captures, live-mode sessions)
 .impeccable/review
+.impeccable/live
 .cache
 
 # IDE
