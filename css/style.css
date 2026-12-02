@@ -504,6 +504,87 @@ a {
   gap: 1rem;
 }
 
+/* The whole skills block is a native accordion, closed by default.
+   The summary is a full-width bar so it reads clearly as something to open. */
+.skills-acc > summary {
+  cursor: pointer;
+  list-style: none;
+}
+
+.skills-acc > summary::-webkit-details-marker {
+  display: none;
+}
+
+.skills-acc > summary:focus-visible {
+  outline: 2px solid var(--accent-strong);
+  outline-offset: 3px;
+}
+
+.acc-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.85rem 1.1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: transparent;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.acc-bar:hover {
+  border-color: var(--text-muted);
+  background: var(--bg-alt);
+}
+
+.acc-bar .section__title {
+  margin: 0;
+  font-size: 1.35rem;
+}
+
+.acc-bar__hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-left: auto;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--accent-strong);
+}
+
+.acc__chev {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.skills-acc[open] .acc__chev {
+  transform: rotate(180deg);
+}
+
+.acc-when-open {
+  display: none;
+}
+
+.skills-acc[open] .acc-when-open {
+  display: inline;
+}
+
+.skills-acc[open] .acc-when-closed {
+  display: none;
+}
+
+.skills-acc > .skills-grid {
+  margin-top: 1.25rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .acc__chev,
+  .acc-bar {
+    transition: none;
+  }
+}
+
 /* Each category is a GitHub-style box: header bar with name and count, dot list below. */
 .skill-box {
   border: 1px solid var(--border);
@@ -1188,30 +1269,22 @@ a {
   }
 }
 
-/* Decisions + demo board */
+/* Design decisions */
 
 .case__body {
-  display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-  gap: 2.5rem;
   margin-top: 2.25rem;
-  align-items: start;
 }
 
 .decisions {
   margin: 0;
   display: grid;
-  gap: 1.15rem;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: 1.5rem 2rem;
 }
 
 .decisions__item {
-  padding-top: 1.15rem;
+  padding-top: 1rem;
   border-top: 1px solid var(--border);
-}
-
-.decisions__item:first-child {
-  padding-top: 0;
-  border-top: 0;
 }
 
 .decisions dt {
@@ -1246,24 +1319,53 @@ a {
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--border);
 }
 
+/* Each actor is a tile: service icon, name, role. The human gets a full-width row. */
 .crew__item {
-  display: grid;
-  grid-template-columns: 7.5rem minmax(0, 1fr);
-  gap: 1rem;
-  padding: 0.6rem 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.35rem;
+  padding: 1rem;
+  background: var(--bg);
   font-size: 0.88rem;
-  border-top: 1px solid var(--border);
 }
 
-.crew__item:nth-child(-n + 2) {
-  border-top: 0;
+/* Every actor icon is the same 40px rounded square: neutral tile, logo in its brand colour. */
+.crew__logo {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--brand, var(--text));
 }
 
-.crew__item:nth-child(odd):not(.crew__item--human) {
-  border-right: 1px solid var(--border);
+.crew__logo svg {
+  width: 22px;
+  height: 22px;
+  fill: currentColor;
+}
+
+/* Black brand marks would disappear on the dark tile: draw them in the text colour. */
+.crew__logo--vercel,
+.crew__logo--resend,
+.crew__logo--multica {
+  color: var(--text);
+}
+
+.crew__logo--photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .crew__item strong {
@@ -1272,11 +1374,15 @@ a {
 }
 
 .crew__item span {
+  font-size: 0.84rem;
   color: var(--text-muted);
 }
 
 .crew__item--human {
   grid-column: 1 / -1;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.85rem;
   background: var(--gate-soft);
 }
 
@@ -1286,136 +1392,14 @@ a {
 
 @media (max-width: 720px) {
   .crew__list {
-    grid-template-columns: 1fr;
-  }
-
-  .crew__item:nth-child(2) {
-    border-top: 1px solid var(--border);
-  }
-
-  .crew__item:nth-child(odd):not(.crew__item--human) {
-    border-right: 0;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 @media (max-width: 480px) {
-  .crew__item {
+  .crew__list {
     grid-template-columns: 1fr;
-    gap: 0.1rem;
   }
-}
-
-.board {
-  margin: 0;
-}
-
-.board__frame {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.6rem;
-  padding: 0.75rem;
-  background: var(--bg-alt);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  box-shadow: 0 18px 40px -24px rgba(0, 0, 0, 0.6);
-}
-
-.board__col {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-  min-width: 0;
-}
-
-.board__col-title {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 0.4rem;
-  margin: 0 0 0.1rem;
-  font-size: 0.72rem;
-  font-weight: 600;
-  color: var(--text-muted);
-  line-height: 1.3;
-}
-
-.board__col-title span {
-  font-variant-numeric: tabular-nums;
-  opacity: 0.8;
-}
-
-.board__col--focus .board__col-title {
-  color: var(--gate);
-}
-
-.board__card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 0.55rem 0.6rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.2rem;
-}
-
-.board__card--lift {
-  border-color: var(--gate);
-  box-shadow: 0 8px 18px -10px rgba(0, 0, 0, 0.55);
-  transform: translateY(-2px);
-}
-
-.board__card--done {
-  background: var(--bg-alt);
-}
-
-.board__role {
-  margin: 0;
-  font-size: 0.78rem;
-  font-weight: 600;
-  line-height: 1.3;
-}
-
-.board__meta {
-  margin: 0;
-  font-size: 0.7rem;
-  color: var(--text-muted);
-  line-height: 1.3;
-}
-
-.board__chip {
-  align-self: flex-start;
-  margin-top: 0.25rem;
-  font-size: 0.66rem;
-  font-weight: 600;
-  padding: 0.1rem 0.4rem;
-  border-radius: 999px;
-  background: var(--bg-alt);
-  border: 1px solid var(--border);
-  color: var(--text-muted);
-}
-
-.board__chip--accent {
-  background: var(--gate-soft);
-  border-color: transparent;
-  color: var(--gate);
-}
-
-.board__caption {
-  margin-top: 0.75rem;
-  font-size: 0.8rem;
-  color: var(--text-muted);
-  line-height: 1.45;
-}
-
-.board__badge {
-  display: inline-block;
-  margin-right: 0.35rem;
-  padding: 0.05rem 0.45rem;
-  border-radius: 999px;
-  border: 1px solid var(--border);
-  font-size: 0.7rem;
-  font-weight: 600;
-  color: var(--text);
 }
 
 .case__foot {
@@ -1466,19 +1450,7 @@ a {
   text-underline-offset: 3px;
 }
 
-@media (max-width: 880px) {
-  .case__body {
-    grid-template-columns: 1fr;
-    gap: 2rem;
-  }
-}
-
 @media (max-width: 480px) {
-  .board__frame {
-    grid-template-columns: 1fr;
-    gap: 0.9rem;
-  }
-
   .case__private {
     white-space: normal;
   }

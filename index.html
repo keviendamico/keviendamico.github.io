@@ -97,9 +97,13 @@
       </div>
     </section>
 
-
-    <section id="skills" class="section container">
-      <h2 class="section__title">Competenze</h2>
+  <section id="skills" class="section container">
+    <details class="skills-acc">
+      <summary class="acc-bar">
+        <h2 class="section__title">Competenze</h2>
+        <span class="skill-box__count">58</span>
+        <span class="acc-bar__hint"><span class="acc-when-closed">Mostra</span><span class="acc-when-open">Nascondi</span><svg class="acc__chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></span>
+      </summary>
       <div class="skills-grid">
         <div class="skills-col">
           <div class="skill-box">
@@ -206,7 +210,9 @@
           </div>
         </div>
       </div>
-    </section>
+    </details>
+  </section>
+
 
     <section id="featured" class="section container featured" aria-labelledby="featured-title">
       <h2 class="section__title" id="featured-title">Progetti in evidenza</h2>
@@ -370,56 +376,19 @@
             </div>
           </dl>
 
-          <figure class="board">
-            <div class="board__frame" aria-hidden="true">
-              <div class="board__col">
-                <p class="board__col-title">Todo <span>1</span></p>
-                <div class="board__card">
-                  <p class="board__role">Backend Developer Java</p>
-                  <p class="board__meta">Software house · Remoto</p>
-                  <span class="board__chip">riepilogo pronto</span>
-                </div>
-              </div>
-              <div class="board__col board__col--focus">
-                <p class="board__col-title">Awaiting Approval <span>2</span></p>
-                <div class="board__card board__card--lift">
-                  <p class="board__role">Node.js / TypeScript Engineer</p>
-                  <p class="board__meta">Scale-up · Ibrido, Milano</p>
-                  <span class="board__chip board__chip--accent">lettera pronta</span>
-                </div>
-                <div class="board__card">
-                  <p class="board__role">Spring Boot Developer</p>
-                  <p class="board__meta">Consulenza IT · Remoto</p>
-                  <span class="board__chip board__chip--accent">lettera pronta</span>
-                </div>
-              </div>
-              <div class="board__col">
-                <p class="board__col-title">Applied <span>1</span></p>
-                <div class="board__card board__card--done">
-                  <p class="board__role">Candidatura spontanea</p>
-                  <p class="board__meta">Azienda software · Torino</p>
-                  <span class="board__chip">CV allegato</span>
-                </div>
-              </div>
-            </div>
-            <figcaption class="board__caption">
-              <span class="board__badge">Dati dimostrativi</span>
-              La board ricostruita con offerte di esempio: il sistema reale e i suoi dati restano privati.
-            </figcaption>
-          </figure>
         </div>
-        <section class="crew" aria-labelledby="crew-title">
-          <h4 class="crew__title" id="crew-title">Attori coinvolti</h4>
-          <ul class="crew__list">
-            <li class="crew__item"><strong>Apify</strong><span>raccoglie gli annunci da LinkedIn e Indeed e le aziende da Google Maps</span></li>
-            <li class="crew__item"><strong>Multica</strong><span>la board self-hosted con il workflow a stati di ogni candidatura</span></li>
-            <li class="crew__item"><strong>Vercel AI</strong><span>classifica le offerte e verifica le aziende</span></li>
-            <li class="crew__item"><strong>Claude</strong><span>l'agente sulla board: scrive riepiloghi e lettere</span></li>
-            <li class="crew__item"><strong>Resend</strong><span>invia il report giornaliero</span></li>
-            <li class="crew__item"><strong>Gmail</strong><span>invia le candidature a mio nome, con una password per le app</span></li>
-            <li class="crew__item crew__item--human"><strong>Kevien Damico</strong><span>human in the loop: approvo o scarto ogni candidatura spostando la card sulla board. Ogni scarto ha un motivo, che il lunedì diventa una proposta di nuove soglie e filtri: sono io a decidere se applicarla.</span></li>
-          </ul>
-        </section>
+      <section class="crew" aria-labelledby="crew-title">
+        <h4 class="crew__title" id="crew-title">Attori coinvolti</h4>
+        <ul class="crew__list">
+          <li class="crew__item"><span class="crew__logo crew__logo--apify" style="--brand:#ffffff"><svg viewBox="0 0 1080 1080" aria-hidden="true"><path d="M607.859 78.2218H987.785C995.513 78.2218 1001.78 84.4868 1001.78 92.2151V672.834C1001.78 686.742 983.69 692.134 976.075 680.496L596.15 99.877C590.06 90.5703 596.737 78.2218 607.859 78.2218Z" fill="#246DFF"/><path d="M472.141 78.2218H92.215C84.4867 78.2218 78.2217 84.4868 78.2217 92.2151V672.834C78.2217 686.742 96.3094 692.134 103.924 680.496L483.85 99.877C489.94 90.5703 483.263 78.2218 472.141 78.2218Z" fill="#20A34E"/><path d="M533.491 543.086L101.895 977.927C93.1302 986.758 99.3849 1001.78 111.826 1001.78H968.529C980.919 1001.78 987.197 986.863 978.535 978.003L553.429 543.161C547.969 537.576 538.993 537.542 533.491 543.086Z" fill="#F86606"/></svg></span><strong>Apify</strong><span>raccoglie gli annunci da LinkedIn e Indeed e le aziende da Google Maps</span></li>
+          <li class="crew__item"><span class="crew__logo crew__logo--multica" style="--brand:#0b0b0c"><svg viewBox="0 0 100 100" aria-hidden="true"><path transform="translate(15 15) scale(0.7)" d="M42 50L42 0.644A50 50 0 0 1 58 0.644L58 50ZM44.343 44.343L79.243 9.443A50 50 0 0 1 90.557 20.757L55.657 55.657ZM50 42L99.356 42A50 50 0 0 1 99.356 58L50 58ZM55.657 44.343L90.557 79.243A50 50 0 0 1 79.243 90.557L44.343 55.657ZM58 50L58 99.356A50 50 0 0 1 42 99.356L42 50ZM55.657 55.657L20.757 90.557A50 50 0 0 1 9.443 79.243L44.343 44.343ZM50 58L0.644 58A50 50 0 0 1 0.644 42L50 42ZM44.343 55.657L9.443 20.757A50 50 0 0 1 20.757 9.443L55.657 44.343Z"/></svg></span><strong>Multica</strong><span>la board self-hosted con il workflow a stati di ogni candidatura</span></li>
+          <li class="crew__item"><span class="crew__logo crew__logo--vercel" style="--brand:#000000"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M24 22.525H0l12-21.05 12 21.05z"/></svg></span><strong>Vercel AI</strong><span>classifica le offerte e verifica le aziende</span></li>
+          <li class="crew__item"><span class="crew__logo crew__logo--claude" style="--brand:#D97757"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"/></svg></span><strong>Claude</strong><span>l'agente sulla board: scrive riepiloghi e lettere</span></li>
+          <li class="crew__item"><span class="crew__logo crew__logo--resend" style="--brand:#000000"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.023 0v24h5.553v-8.434h2.998L15.326 24h6.65l-5.372-9.258a7.652 7.652 0 0 0 3.316-3.016c.709-1.21 1.062-2.57 1.062-4.08 0-1.462-.353-2.767-1.062-3.91-.709-1.165-1.692-2.079-2.95-2.742C15.737.331 14.355 0 12.823 0Zm5.553 4.87h4.219c.731 0 1.349.125 1.851.376.526.252.925.618 1.2 1.098.274.457.412.994.412 1.611S15.132 9.12 14.88 9.6c-.229.48-.572.856-1.03 1.13-.434.252-.948.38-1.542.38H7.576Z"/></svg></span><strong>Resend</strong><span>invia il report giornaliero</span></li>
+          <li class="crew__item"><span class="crew__logo crew__logo--gmail" style="--brand:#EA4335"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z"/></svg></span><strong>Gmail</strong><span>invia le candidature a mio nome, con una password per le app</span></li>
+          <li class="crew__item crew__item--human"><span class="crew__logo crew__logo--photo"><img src="img/actors/kevien.webp" alt="" width="40" height="40" loading="lazy"></span><strong>Kevien Damico</strong><span>human in the loop: approvo o scarto ogni candidatura spostando la card sulla board. Ogni scarto ha un motivo, che il lunedì diventa una proposta di nuove soglie e filtri: sono io a decidere se applicarla.</span></li>
+        </ul>
+      </section>
 
         <footer class="case__foot">
           <ul class="stack" aria-label="Stack tecnologico">
