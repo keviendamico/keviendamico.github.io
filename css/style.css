@@ -418,6 +418,38 @@ a {
 .hero__meta svg {
   width: 16px;
   height: 16px;
+  flex-shrink: 0;
+}
+
+/* Verifiable credential: own line under the info row, links to the public badge. */
+.hero__cert {
+  flex-basis: 100%;
+  justify-content: center;
+}
+
+.hero__cert a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-weight: 600;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.hero__cert a:hover {
+  color: var(--accent-strong);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.hero__cert svg {
+  color: #ff9900;
+}
+
+@media (prefers-color-scheme: light) {
+  .hero__cert svg {
+    color: #b45f06;
+  }
 }
 
 .hero__actions {
